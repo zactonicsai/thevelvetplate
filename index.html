@@ -1,782 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Velvet Plate | Holiday Catering in Huntsville & Madison, AL</title>
-  <meta name="description" content="Southern holiday catering for Huntsville, Madison and North Alabama. Packages for 4 to 100 guests, with vegan and vegetarian options." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            velvet: { 50:'#fbf3f4', 100:'#f3dfe2', 600:'#8e1f35', 700:'#741729', 800:'#5a1120', 900:'#3d0b16' },
-            gold:   { 300:'#e9cf8f', 400:'#d9b45f', 500:'#c79a3b' },
-            cream:  '#fbf7ef',
-            pine:   '#22402f'
-          },
-          fontFamily: { serif:['"Playfair Display"','serif'], sans:['Lato','sans-serif'] }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Plate | Afro-Centric Culinary Experiences & Cooking Classes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .hero-bg { 
+            background: linear-gradient(135deg, rgba(20,10,0,0.7), rgba(90,40,10,0.55)), 
+            url('https://images.pexels.com/photos/36707708/pexels-photo-36707708.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover; 
         }
-      }
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .snow { position: fixed; top: -10px; color: #fff; pointer-events: none; z-index: 5; animation: fall linear forwards; opacity:.8 }
-    @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
-    .img-fallback { background: linear-gradient(135deg,#741729,#c79a3b); display:flex; align-items:center; justify-content:center; font-size:3rem; }
-    .fade-in { animation: fade .5s ease both; }
-    .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
-    /* 16px inputs stop iOS from zooming in on focus */
-    input, select, textarea { font-size: 16px; }
-    body { -webkit-tap-highlight-color: transparent; }
-    section[id] { scroll-margin-top: 64px; }
-    .field-error { border-color:#b91c1c !important; box-shadow:0 0 0 3px rgba(185,28,28,.18); border-radius:.6rem; }
-    .hidden { display:none; }   /* backup in case the Tailwind CDN loads slowly */
-    .field-msg { color:#b91c1c; font-size:.8rem; font-weight:700; margin-top:.3rem; text-transform:none; letter-spacing:normal; }
-    @keyframes fade { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform:none; } }
-  </style>
+        .event-card:hover { transform: translateY(-4px); transition: all 0.3s ease; }
+        .gold { color: #d4a017; }
+        .terracotta { color: #c2410c; }
+        .deep-green { color: #166534; }
+    </style>
 </head>
-<body class="bg-cream font-sans text-stone-800">
-
-  <!-- NAV -->
-  <nav class="sticky top-0 z-40 bg-velvet-900/95 backdrop-blur text-cream shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#top" class="font-serif text-xl md:text-2xl tracking-wide">The <span class="text-gold-400 italic">Velvet</span> Plate</a>
-      <button id="menuBtn" class="md:hidden text-2xl w-11 h-11 flex items-center justify-center rounded-full hover:bg-velvet-800" aria-label="Open menu" aria-expanded="false">☰</button>
-      <ul id="navLinks" class="hidden md:flex gap-6 text-sm uppercase tracking-widest">
-        <li><a href="#menu" class="hover:text-gold-400">Menu</a></li>
-        <li><a href="#packages" class="hover:text-gold-400">Packages</a></li>
-        <li><a href="#chef" class="hover:text-gold-400">Our Chef</a></li>
-        <li><a href="#contact" class="hover:text-gold-400">Order</a></li>
-      </ul>
-    </div>
-    <ul id="mobileLinks" class="hidden md:hidden flex-col px-4 pb-4 text-sm uppercase tracking-widest border-t border-velvet-800">
-      <li><a href="#menu" class="block py-3 border-b border-velvet-800">Menu</a></li>
-      <li><a href="#packages" class="block py-3 border-b border-velvet-800">Packages</a></li>
-      <li><a href="#chef" class="block py-3 border-b border-velvet-800">Our Chef</a></li>
-      <li><a href="#contact" class="block py-3 border-b border-velvet-800">Order</a></li>
-      <li><a href="tel:2565550123" class="block mt-3 text-center bg-gold-400 text-velvet-900 font-bold py-3 rounded-full">📞 Call for Pricing</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <header id="top" class="relative overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=1600&q=80"
-         alt="Holiday dinner spread" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-    <div class="absolute inset-0 bg-gradient-to-b from-velvet-900/80 via-velvet-800/70 to-velvet-900/90"></div>
-    <div class="relative max-w-4xl mx-auto px-5 py-20 sm:py-28 md:py-40 text-center text-cream">
-      <p class="uppercase tracking-[0.25em] sm:tracking-[0.35em] text-gold-300 text-xs md:text-sm mb-4">Harvest · Huntsville · Madison, Alabama</p>
-      <h1 class="font-serif text-[2.1rem] sm:text-5xl md:text-6xl leading-tight mb-5">Holiday Catering<br><span class="italic text-gold-400">with Southern Elegance</span></h1>
-      <p class="text-base sm:text-lg md:text-xl font-light max-w-2xl mx-auto mb-8 sm:mb-10">From Thanksgiving through New Year's, let us bring Grandma Norma's recipes and a little Southern hospitality to your table, whether you're feeding 4 or 100.</p>
-      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center max-w-xs sm:max-w-none mx-auto">
-        <a href="#packages" class="bg-gold-400 hover:bg-gold-300 text-velvet-900 font-bold px-8 py-3.5 rounded-full transition">View Packages</a>
-        <button type="button" data-open-quote class="bg-cream/10 hover:bg-cream/20 border border-cream/40 px-8 py-3.5 rounded-full transition">Request a Callback</button>
-        <a href="tel:2565550123" class="border border-gold-400 hover:bg-gold-400/10 px-8 py-3.5 rounded-full transition">📞 Call for Pricing</a>
-      </div>
-      <p id="countdown" class="mt-8 sm:mt-10 text-sm text-gold-300 tracking-wide"></p>
-    </div>
-  </header>
-
-  <!-- MENU -->
-  <section id="menu" class="max-w-6xl mx-auto px-4 py-14 md:py-20">
-    <div class="text-center mb-8 md:mb-10">
-      <p class="uppercase tracking-[0.3em] text-velvet-600 text-xs mb-2">Fall & Winter Favorites</p>
-      <h2 class="font-serif text-3xl md:text-5xl text-velvet-900">The Holiday Menu</h2>
-      <div class="w-20 h-0.5 bg-gold-500 mx-auto mt-4"></div>
-    </div>
-
-    <!-- Category tabs -->
-    <!-- swipeable on phones, centered on larger screens -->
-    <div id="tabs" class="no-scrollbar flex sm:flex-wrap sm:justify-center gap-2 mb-3 overflow-x-auto -mx-4 px-4 pb-1"></div>
-    <!-- Diet filter -->
-    <div id="dietFilters" class="no-scrollbar flex sm:flex-wrap sm:justify-center gap-2 mb-8 md:mb-10 text-sm overflow-x-auto -mx-4 px-4 pb-1"></div>
-
-    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
-
-    <p class="text-center text-xs text-stone-500 mt-8">
-      <span class="inline-block bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-bold mr-1">VG</span> Vegan
-      <span class="inline-block bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold ml-3 mr-1">V</span> Vegetarian
-      · Please let us know about any allergies when you order.
-    </p>
-  </section>
-
-  <!-- PACKAGES -->
-  <section id="packages" class="bg-velvet-900 text-cream py-14 md:py-20">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-8 md:mb-12">
-        <p class="uppercase tracking-[0.3em] text-gold-300 text-xs mb-2">Feast Packages</p>
-        <h2 class="font-serif text-3xl md:text-5xl">A Table for Every Gathering</h2>
-        <div class="w-20 h-0.5 bg-gold-500 mx-auto mt-4"></div>
-        <p class="mt-6 max-w-2xl mx-auto text-cream/80 font-light">Every package can be made fully vegetarian or vegan. Pricing depends on your menu picks and date, so give us a call for a custom quote.</p>
-      </div>
-
-      <!-- Guest calculator -->
-      <div class="bg-velvet-800 rounded-2xl p-5 sm:p-6 mb-8 md:mb-12 max-w-2xl mx-auto">
-        <label for="guests" class="block font-serif text-lg sm:text-xl mb-3 text-center">How many guests are you hosting?<br class="sm:hidden"> <span id="guestCount" class="text-gold-400 text-2xl sm:text-xl">12</span></label>
-        <div class="flex items-center gap-3">
-          <button type="button" data-step="-1" class="step w-11 h-11 shrink-0 rounded-full bg-velvet-700 text-xl font-bold" aria-label="Fewer guests">−</button>
-          <input id="guests" type="range" min="4" max="100" value="12" class="w-full h-2 accent-[#d9b45f]" />
-          <button type="button" data-step="1" class="step w-11 h-11 shrink-0 rounded-full bg-velvet-700 text-xl font-bold" aria-label="More guests">+</button>
-        </div>
-        <p id="guestSuggestion" class="text-center mt-3 text-gold-300"></p>
-      </div>
-
-      <div id="packageGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
-    </div>
-  </section>
-
-  <!-- CHEF -->
-  <section id="chef" class="max-w-6xl mx-auto px-5 py-14 md:py-20">
-    <div class="grid md:grid-cols-5 gap-10 items-center">
-      <div class="md:col-span-2">
-        <div class="relative max-w-[280px] sm:max-w-sm md:max-w-none mx-auto">
-          <div class="absolute -inset-3 border-2 border-gold-400 rounded-2xl rotate-2"></div>
-          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-velvet-100">
-            <!-- Chef photo: put the PNG in an "images" folder next to this page, or change the path below -->
-            <img id="chefPhoto" src="/chef.png" alt="Chef Thomas Smith IV, owner of The Velvet Plate"
-                 class="w-full h-full object-cover object-top"
-                 onerror="this.classList.add('hidden'); document.getElementById('chefPlaceholder').classList.remove('hidden');" />
-            <!-- Shown only if the photo file can't be found -->
-            <div id="chefPlaceholder" class="hidden absolute inset-0 flex flex-col items-center justify-center text-velvet-700 text-center p-6">
-              <span class="text-6xl mb-3">👨🏾‍🍳</span>
-              <span class="font-serif text-lg">Chef Thomas Smith IV</span>
+<body class="bg-stone-50 text-stone-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-amber-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-utensils text-amber-700 text-2xl mr-2"></i>
+                    <span class="text-2xl font-bold serif text-amber-900">Velvet Plate</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-stone-700 hover:text-amber-700 transition">Home</a>
+                    <a href="#about" class="text-stone-700 hover:text-amber-700 transition">About</a>
+                    <a href="#events" class="text-stone-700 hover:text-amber-700 transition">Events</a>
+                    <a href="#chef" class="text-stone-700 hover:text-amber-700 transition">Chef Portal</a>
+                </nav>
+                <button id="mobile-menu-btn" class="md:hidden text-stone-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
             </div>
-          </div>
         </div>
-      </div>
-
-      <div class="md:col-span-3">
-        <p class="uppercase tracking-[0.3em] text-velvet-600 text-xs mb-2 text-center md:text-left">Meet the Chef & Owner</p>
-        <h2 class="font-serif text-3xl md:text-5xl text-velvet-900 mb-1 text-center md:text-left">Thomas Smith IV</h2>
-        <p class="italic text-gold-500 font-serif text-base sm:text-lg mb-6 text-center md:text-left">Owner, The Velvet Plate · Huntsville & Madison, AL</p>
-        <div class="space-y-4 text-stone-700 leading-relaxed">
-          <p>Hey everyone! I'm Thomas Smith IV, a 31-year-old entrepreneur from Louisville, KY, also known as Derby City. My family has always been big on starting businesses, and I've been around it since I was a kid.</p>
-          <p>I started learning how to cook when I was just 7 years old, hanging out in the kitchen with my grandma and mom. At 15, I got into selling food at parks, which really got me interested in cooking. Over the past 15 years, I've gone from working at Sonic drive-ins to leading multi-million dollar restaurants, focusing on solving problems and making customers happy.</p>
-          <p>I have picked up a lot from my grandma Norma, my mom, Lisa, and my dad, Thomas III. They've taught me a ton about cooking. Now, as the owner of The Velvet Plate, I'm excited to welcome everyone to come try our delicious Southern food and experience some real Southern Elegance!</p>
-        </div>
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-8 text-center">
-          <div class="bg-velvet-50 rounded-xl p-3 sm:p-4"><p class="font-serif text-2xl sm:text-3xl text-velvet-700">24</p><p class="text-[10px] sm:text-xs uppercase tracking-wider leading-tight">Years Cooking</p></div>
-          <div class="bg-velvet-50 rounded-xl p-3 sm:p-4"><p class="font-serif text-2xl sm:text-3xl text-velvet-700">15</p><p class="text-[10px] sm:text-xs uppercase tracking-wider leading-tight">Years in Industry</p></div>
-          <div class="bg-velvet-50 rounded-xl p-3 sm:p-4"><p class="font-serif text-2xl sm:text-3xl text-velvet-700">3</p><p class="text-[10px] sm:text-xs uppercase tracking-wider leading-tight">Generations of Recipes</p></div>
-        </div>
-        <blockquote class="mt-8 border-l-4 border-gold-400 pl-4 italic font-serif text-velvet-800">"Every dish carries a little of Grandma Norma's kitchen in it."</blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT / QUOTE -->
-  <section id="contact" class="bg-pine text-cream py-14 md:py-20">
-    <div class="max-w-4xl mx-auto px-4 grid md:grid-cols-2 gap-8 md:gap-10">
-      <div>
-        <h2 class="font-serif text-3xl md:text-4xl mb-4">Reserve Your Holiday Date</h2>
-        <p class="text-cream/80 mb-6">Holiday dates fill up fast. We recommend booking Thanksgiving orders by <strong>November 15</strong> and Christmas orders by <strong>December 15</strong>.</p>
-        <a href="tel:2565550123" class="block text-3xl font-serif text-gold-400 hover:text-gold-300">(256) 555-0123</a>
-        <p class="text-sm text-cream/70 mt-1">Call for pricing · Mon–Sat, 9am–7pm</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=5525+Hwy+53+Harvest+AL+35749" target="_blank" rel="noopener" class="mt-5 flex items-start gap-3 bg-cream/10 hover:bg-cream/15 rounded-xl p-4 transition">
-          <span class="text-2xl">📍</span>
-          <span><span class="block font-bold">5525 Hwy 53</span><span class="block">Harvest, AL 35749</span><span class="block text-xs text-gold-300 mt-1 underline underline-offset-4">Get directions</span></span>
-        </a>
-        <p class="text-sm text-gold-300 mt-3">Serving Huntsville, Madison, Harvest, Athens, Decatur & surrounding North Alabama</p>
-        <ul class="mt-6 space-y-2 text-sm">
-          <li>✦ Pickup, drop-off, or full-service catering across the Huntsville–Madison area</li>
-          <li>✦ Reheating instructions with every order</li>
-          <li>✦ Custom menus for dietary needs</li>
-        </ul>
-      </div>
-      <form id="quoteForm" novalidate class="bg-cream text-stone-800 rounded-2xl p-5 sm:p-6 space-y-3">
-        <h3 class="font-serif text-xl text-velvet-900">Request a Callback</h3>
-        <p class="text-xs text-stone-500">Fields marked * are required.</p>
-        <div class="formErr hidden bg-red-50 border border-red-300 text-red-800 rounded-xl p-3 text-sm" role="alert" aria-live="assertive" tabindex="-1"></div>
-        <input required name="name" autocomplete="name" placeholder="Your name *" aria-required="true" class="w-full border border-stone-300 rounded-lg px-3 py-3" />
-        <input required name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number *" aria-required="true" class="w-full border border-stone-300 rounded-lg px-3 py-3" />
-        <input required aria-required="true" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email *" class="w-full border border-stone-300 rounded-lg px-3 py-3" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input required aria-required="true" name="guests" type="number" min="1" max="500" inputmode="numeric" placeholder="Number of guests *" class="w-full border border-stone-300 rounded-lg px-3 py-3" />
-          <select name="city" class="w-full border border-stone-300 rounded-lg px-3 py-3 bg-white">
-            <option>Huntsville</option><option>Madison</option><option>Harvest</option><option>Athens</option><option>Decatur</option><option>Other North AL</option>
-          </select>
-        </div>
-        <!-- spam trap: real people never see or fill this -->
-        <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="block text-xs text-stone-500">Event date *
-            <input required aria-required="true" name="date" type="date" class="mt-1 w-full border border-stone-300 rounded-lg px-3 py-3 text-stone-800 bg-white" />
-          </label>
-          <label class="block text-xs text-stone-500">Package *
-            <select required aria-required="true" id="formPackage" name="package" class="mt-1 w-full border border-stone-300 rounded-lg px-3 py-3 text-stone-800 bg-white"></select>
-          </label>
-        </div>
-        <select name="diet" class="w-full border border-stone-300 rounded-lg px-3 py-3 bg-white">
-          <option>Traditional menu</option><option>Some vegetarian dishes</option><option>All vegetarian</option><option>All vegan</option>
-        </select>
-        <textarea name="notes" rows="3" placeholder="Favorite dishes, allergies, event details..." class="w-full border border-stone-300 rounded-lg px-3 py-2"></textarea>
-        <!-- SMS opt-in: optional and unchecked by default (carrier / TCPA requirement) -->
-        <label for="smsOptInMain" class="flex items-start gap-3 bg-white border border-stone-300 rounded-xl p-3 cursor-pointer">
-          <input id="smsOptInMain" type="checkbox" name="sms_opt_in" value="yes" class="mt-1 w-5 h-5 shrink-0 accent-[#741729]" />
-          <span class="text-xs leading-relaxed text-stone-600"><span class="sms-consent-text">By checking this box, I agree to receive SMS text messages from The Velvet Plate about my catering request, including request confirmations, quote follow-ups, and order and delivery updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. We do not share your mobile information with third parties or affiliates for marketing purposes.</span>
-            View our <a href="terms.html#sms" target="_blank" class="text-velvet-700 font-bold underline">Terms &amp; Conditions</a>
-            and <a href="privacy.html" target="_blank" class="text-velvet-700 font-bold underline">Privacy Policy</a>.</span>
-        </label>
-        <button type="submit" class="w-full bg-velvet-700 hover:bg-velvet-600 disabled:opacity-60 text-cream font-bold py-3 rounded-lg transition">Request My Quote</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- QUICK QUOTE MODAL -->
-  <div id="quoteModal" class="hidden fixed inset-0 z-50 items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
-    <div class="fade-in bg-cream w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] max-h-[92vh] overflow-y-auto">
-      <div class="flex items-start justify-between mb-1">
-        <h3 id="quoteModalTitle" class="font-serif text-2xl text-velvet-900">Reserve Your Package</h3>
-        <button type="button" data-close class="w-10 h-10 -mr-2 -mt-1 rounded-full text-2xl text-stone-500 hover:bg-stone-200" aria-label="Close">×</button>
-      </div>
-      <p id="quoteModalPkg" class="text-sm text-gold-500 font-bold mb-4"></p>
-      <form id="quickForm" class="space-y-3" novalidate>
-        <p class="text-xs text-stone-500">Fields marked * are required.</p>
-        <div class="formErr hidden bg-red-50 border border-red-300 text-red-800 rounded-xl p-3 text-sm" role="alert" aria-live="assertive" tabindex="-1"></div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Full name *
-          <input required name="name" autocomplete="name" placeholder="First and last name" class="mt-1 w-full border border-stone-300 rounded-lg px-3 py-3 font-normal normal-case tracking-normal text-stone-800" />
-        </label>
-        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Email *
-          <input required name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" class="mt-1 w-full border border-stone-300 rounded-lg px-3 py-3 font-normal normal-case tracking-normal text-stone-800" />
-        </label>
-        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Phone *
-          <input required name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(256) 555-0123" class="mt-1 w-full border border-stone-300 rounded-lg px-3 py-3 font-normal normal-case tracking-normal text-stone-800" />
-        </label>
-
-        <!-- Calendar date picker -->
-        <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Date(s) needed * <span class="normal-case font-normal tracking-normal">· tap one or more days</span></p>
-          <div class="bg-white border border-stone-300 rounded-xl p-3 select-none">
-            <div class="flex items-center justify-between mb-2">
-              <button type="button" id="calPrev" class="w-10 h-10 rounded-full hover:bg-velvet-50 text-velvet-700 text-xl disabled:opacity-30" aria-label="Previous month">‹</button>
-              <p id="calTitle" class="font-serif text-lg text-velvet-900"></p>
-              <button type="button" id="calNext" class="w-10 h-10 rounded-full hover:bg-velvet-50 text-velvet-700 text-xl" aria-label="Next month">›</button>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-stone-700 hover:text-amber-700">Home</a>
+                <a href="#about" class="block py-2 text-stone-700 hover:text-amber-700">About</a>
+                <a href="#events" class="block py-2 text-stone-700 hover:text-amber-700">Events</a>
+                <a href="#chef" class="block py-2 text-stone-700 hover:text-amber-700">Chef Portal</a>
             </div>
-            <div class="grid grid-cols-7 text-center text-[11px] font-bold text-stone-400 mb-1">
-              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-            </div>
-            <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
-            <p class="text-[11px] text-stone-500 mt-2"><span class="inline-block w-2 h-2 rounded-full bg-gold-500 align-middle mr-1"></span>Holiday</p>
-          </div>
-          <div id="calChips" class="flex flex-wrap gap-2 mt-2"></div>
         </div>
+    </header>
 
-        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Package *
-          <select required aria-required="true" id="quickPackage" name="package" class="mt-1 w-full border border-stone-300 rounded-lg px-3 py-3 bg-white font-normal normal-case tracking-normal text-stone-800"></select>
-        </label>
-        <div class="grid grid-cols-2 gap-3">
-          <input required aria-required="true" name="guests" type="number" min="1" max="500" inputmode="numeric" placeholder="Guests *" class="w-full border border-stone-300 rounded-lg px-3 py-3" />
-          <select name="city" class="w-full border border-stone-300 rounded-lg px-3 py-3 bg-white">
-            <option>Huntsville</option><option>Madison</option><option>Harvest</option><option>Athens</option><option>Decatur</option><option>Other North AL</option>
-          </select>
+    <!-- Hero -->
+    <section id="home" class="hero-bg text-white py-32">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold serif mb-4">Cooking that celebrates culture & community.</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-95">Hands-on classes rooted in African, Caribbean, and diaspora flavors. Learn from talented, diverse chefs.</p>
+            <a href="#events" class="inline-block bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-8 rounded-full transition text-lg shadow-lg">View Upcoming Events</a>
         </div>
-        <select name="diet" class="w-full border border-stone-300 rounded-lg px-3 py-3 bg-white">
-          <option>Traditional menu</option><option>Some vegetarian dishes</option><option>All vegetarian</option><option>All vegan</option>
-        </select>
-        <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <!-- SMS opt-in: optional and unchecked by default (carrier / TCPA requirement) -->
-        <label for="smsOptInQuick" class="flex items-start gap-3 bg-white border border-stone-300 rounded-xl p-3 cursor-pointer">
-          <input id="smsOptInQuick" type="checkbox" name="sms_opt_in" value="yes" class="mt-1 w-5 h-5 shrink-0 accent-[#741729]" />
-          <span class="text-xs leading-relaxed text-stone-600"><span class="sms-consent-text">By checking this box, I agree to receive SMS text messages from The Velvet Plate about my catering request, including request confirmations, quote follow-ups, and order and delivery updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. We do not share your mobile information with third parties or affiliates for marketing purposes.</span>
-            View our <a href="terms.html#sms" target="_blank" class="text-velvet-700 font-bold underline">Terms &amp; Conditions</a>
-            and <a href="privacy.html" target="_blank" class="text-velvet-700 font-bold underline">Privacy Policy</a>.</span>
-        </label>
-        <button type="submit" class="w-full bg-velvet-700 hover:bg-velvet-600 disabled:opacity-60 text-cream font-bold py-3.5 rounded-full transition">Send My Request</button>
-      </form>
-    </div>
-  </div>
+    </section>
 
-  <!-- THANK-YOU POPUP -->
-  <div id="thanksModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 p-4" role="alertdialog" aria-modal="true" aria-labelledby="thanksTitle">
-    <div class="fade-in bg-cream w-full max-w-sm rounded-2xl p-7 text-center shadow-2xl">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-velvet-700 text-gold-400 flex items-center justify-center text-3xl">✓</div>
-      <h3 id="thanksTitle" class="font-serif text-2xl text-velvet-900 mb-2">Thank You<span id="thanksName"></span>!</h3>
-      <p class="text-stone-700 mb-2">Your request has been received and will be handled shortly.</p>
-      <p class="text-stone-700 mb-6">Someone from <strong>The Velvet Plate</strong> will return your call soon to go over your menu and pricing.</p>
-      <p class="text-xs text-stone-500 mb-5">Need us sooner? Call <a href="tel:2565550123" class="text-velvet-700 font-bold">(256) 555-0123</a></p>
-      <button type="button" data-close class="w-full bg-gold-400 hover:bg-gold-300 text-velvet-900 font-bold py-3 rounded-full">Sounds Good</button>
-    </div>
-  </div>
-
-  <!-- Sticky mobile action bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-velvet-900/95 backdrop-blur border-t border-velvet-700 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-2 gap-2">
-    <a href="tel:2565550123" class="text-center bg-gold-400 text-velvet-900 font-bold py-3 rounded-full text-sm">📞 Call for Pricing</a>
-    <button type="button" data-open-quote class="text-center border border-gold-400 text-cream font-bold py-3 rounded-full text-sm">Request Quote</button>
-  </div>
-
-  <footer class="bg-velvet-900 text-cream/70 text-center pt-8 pb-28 md:pb-8 text-sm">
-    <p class="font-serif text-xl text-cream mb-1">The <span class="italic text-gold-400">Velvet</span> Plate</p>
-    <p>Southern Elegance · Serving Huntsville, Madison & North Alabama</p>
-    <p class="mt-1"><a href="https://www.google.com/maps/search/?api=1&query=5525+Hwy+53+Harvest+AL+35749" target="_blank" rel="noopener" class="hover:text-gold-400">5525 Hwy 53, Harvest, AL 35749</a> · <a href="tel:2565550123" class="hover:text-gold-400">(256) 555-0123</a></p>
-    <p class="mt-2 text-xs">© <span id="year"></span> The Velvet Plate · <a href="terms.html" class="underline hover:text-gold-400">Terms &amp; Conditions</a> · <a href="privacy.html" class="underline hover:text-gold-400">Privacy Policy</a> · Photos via Unsplash.</p>
-  </footer>
-
-  <script>
-    // ============================================================
-    //  ZAPIER SETUP
-    //  1. In Zapier, create a Zap with trigger "Webhooks by Zapier" → "Catch Hook".
-    //  2. Paste the webhook URL Zapier gives you below.
-    //  3. Add actions (email, Google Sheets, SMS, CRM...) to process each request.
-    // ============================================================
-    const ZAPIER_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/7166173/49oe3s1/';
-
-    // Menu items and packages are read from this file (same folder as this page).
-    // Edit menu.json to change the menu; no code changes needed.
-    const MENU_JSON_URL = 'menu.json';
-
-    const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=70`;
-
-    // ---------- MENU DATA (filled in by loadMenu() from menu.json) ----------
-    const DIET_CODE = { vegan: 'VG', vegetarian: 'V' };
-    let menu = [], categories = ['All'], packages = [];
-    let activeCat = 'All', activeDiet = 'All';
-
-    const badge = d => d === 'VG'
-      ? '<span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">VG · Vegan</span>'
-      : d === 'V' ? '<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">V · Vegetarian</span>' : '';
-
-    const imgTag = (src, emoji, cls) =>
-      `<img src="${src}" alt="" loading="lazy" class="${cls}" onerror="this.outerHTML='<div class=&quot;${cls} img-fallback&quot;>${emoji}</div>'" />`;
-
-    function btn(label, active) {
-      return `<button data-v="${label}" class="shrink-0 px-5 py-2.5 rounded-full border transition ${active
-        ? 'bg-velvet-700 text-cream border-velvet-700' : 'border-velvet-700 text-velvet-700 hover:bg-velvet-50'}">${label}</button>`;
-    }
-
-    function renderMenu() {
-      document.getElementById('tabs').innerHTML = categories.map(c => btn(c, c === activeCat)).join('');
-      document.getElementById('dietFilters').innerHTML =
-        [['All','All Dishes'],['V','🌱 Vegetarian'],['VG','🌿 Vegan Only']]
-        .map(([v,l]) => `<button data-d="${v}" class="shrink-0 px-4 py-2 rounded-full ${activeDiet===v?'bg-gold-400 text-velvet-900 font-bold':'bg-stone-200 hover:bg-stone-300'}">${l}</button>`).join('');
-
-      const items = menu.filter(i =>
-        (activeCat === 'All' || i.cat === activeCat) &&
-        (activeDiet === 'All' || (activeDiet === 'VG' ? i.diet === 'VG' : (i.diet === 'V' || i.diet === 'VG'))));
-
-      document.getElementById('menuGrid').innerHTML = items.map(i => `
-        <article class="fade-in bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
-          <div class="h-40 sm:h-44 overflow-hidden">${imgTag(i.img, i.emoji, 'w-full h-40 sm:h-44 object-cover group-hover:scale-105 transition duration-500')}</div>
-          <div class="p-4 sm:p-5">
-            <div class="flex items-start justify-between gap-2 mb-1">
-              <h3 class="font-serif text-lg text-velvet-900">${i.name}</h3>
-              <span class="text-[10px] uppercase tracking-widest text-gold-500 whitespace-nowrap mt-1">${i.cat}</span>
+    <!-- About -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold serif text-amber-900 mb-4">About Velvet Plate</h2>
+                <p class="text-xl text-stone-600 max-w-3xl mx-auto">Where African heritage, Caribbean soul, and global diaspora traditions meet in the kitchen. Our classes celebrate diversity, storytelling, and the joy of cooking together.</p>
             </div>
-            <p class="text-sm text-stone-600 mb-3">${i.desc}</p>
-            ${badge(i.diet)}
-          </div>
-        </article>`).join('') || '<p class="col-span-full text-center text-stone-500">No dishes match. Try another filter.</p>';
-    }
-
-    document.getElementById('tabs').addEventListener('click', e => { if (e.target.dataset.v) { activeCat = e.target.dataset.v; renderMenu(); }});
-    document.getElementById('dietFilters').addEventListener('click', e => { if (e.target.dataset.d) { activeDiet = e.target.dataset.d; renderMenu(); }});
-
-    // ---------- PACKAGES ----------
-
-    function renderPackages(guests) {
-      document.getElementById('packageGrid').innerHTML = packages.map(p => {
-        const match = guests >= p.min && guests <= p.max;
-        return `
-        <div class="relative rounded-2xl overflow-hidden flex flex-col bg-velvet-800 transition
-             ${match ? 'ring-4 ring-gold-400 lg:scale-[1.02]' : p.featured ? 'ring-1 ring-gold-400/50' : ''}">
-          ${match ? '<span class="absolute top-3 right-3 z-10 bg-gold-400 text-velvet-900 text-xs font-bold px-3 py-1 rounded-full">Best fit for you</span>' : ''}
-          ${p.vegan ? '<span class="absolute top-3 left-3 z-10 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">🌿 Vegan</span>' : ''}
-          ${imgTag(p.img, p.emoji, 'w-full h-40 object-cover')}
-          <div class="p-5 sm:p-6 flex flex-col flex-1">
-            <p class="uppercase tracking-widest text-gold-300 text-xs">${p.serves}</p>
-            <h3 class="font-serif text-xl sm:text-2xl mb-4">${p.name}</h3>
-            <ul class="space-y-1.5 text-sm text-cream/85 mb-4 flex-1">
-              ${p.items.map(i => `<li>✦ ${i}</li>`).join('')}
-            </ul>
-            ${p.veg ? `<p class="text-xs text-green-300 mb-4">🌱 ${p.veg}</p>` : ''}
-            <div class="border-t border-cream/15 pt-4 flex items-center justify-between gap-3">
-              <a href="tel:2565550123" class="font-serif italic text-gold-400 underline-offset-4 hover:underline">Call for Pricing</a>
-              <a href="#contact" data-open-quote data-pkg="${p.name}" class="pick bg-gold-400 hover:bg-gold-300 text-velvet-900 text-sm font-bold px-5 py-3 rounded-full whitespace-nowrap">Get a Quote</a>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold serif mb-4">Our Mission</h3>
+                    <p class="text-stone-600 leading-relaxed mb-4">Velvet Plate is dedicated to sharing the rich culinary traditions of the African diaspora. From West African jollof and suya to Southern soul food, Caribbean spices, and Ethiopian flavors — we create spaces where culture is tasted, learned, and passed on.</p>
+                    <p class="text-stone-600 leading-relaxed">Our chefs represent a spectrum of backgrounds. Every class is hands-on, intimate, and designed so guests of all skill levels leave with new skills, recipes, and a deeper connection to food and community.</p>
+                </div>
+                <div class="bg-amber-50 p-8 rounded-lg border-l-4 border-amber-700">
+                    <h3 class="text-2xl font-semibold serif mb-4">Why Choose Us?</h3>
+                    <ul class="space-y-3 text-stone-700">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Instruction from diverse, professional chefs</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Authentic African & diaspora recipes and techniques</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Small classes for personal guidance</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> All ingredients, spices, and equipment provided</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Celebrate culture while you cook and connect</li>
+                    </ul>
+                </div>
             </div>
-          </div>
-        </div>`;
-      }).join('');
-    }
+        </div>
+    </section>
 
-    const slider = document.getElementById('guests');
-    function updateGuests() {
-      const g = +slider.value;
-      document.getElementById('guestCount').textContent = g;
-      const p = packages.find(p => g >= p.min && g <= p.max);
-      document.getElementById('guestSuggestion').textContent = p ? `We recommend: ${p.name} (${p.serves})` : '';
-      renderPackages(g);
-    }
-    slider.addEventListener('input', updateGuests);
-    // +/- buttons for easier thumb control on phones
-    document.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => {
-      slider.value = Math.min(100, Math.max(4, +slider.value + +b.dataset.step));
-      updateGuests();
-    }));
+    <!-- Events -->
+    <section id="events" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold serif text-amber-900 mb-4">Upcoming Classes & Events</h2>
+                <p class="text-xl text-stone-600">Reserve your spot and cook with us.</p>
+            </div>
+            <div id="events-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Events loaded by JS -->
+            </div>
+            <div class="text-center mt-12">
+                <p class="text-stone-500 text-sm">All registrations are simulated and stored locally in your browser.</p>
+            </div>
+        </div>
+    </section>
 
-    // Package dropdown in form
-    const formPkg = document.getElementById('formPackage');
-    function fillPackageDropdown() {
-      const opts = '<option value="">Choose a package *</option>' + packages.map(p => `<option>${p.name}</option>`).join('')
-                 + '<option>Not sure yet / Custom order</option>';
-      formPkg.innerHTML = opts;
-      document.getElementById('quickPackage').innerHTML = opts;
-    }
-    // ---------- MODALS ----------
-    const quoteModal = document.getElementById('quoteModal'), thanksModal = document.getElementById('thanksModal');
-    const quickForm = document.getElementById('quickForm');
-    function showModal(m) { m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden'; }
-    function hideModal(m) { m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow = ''; }
+    <!-- Chef Portal -->
+    <section id="chef" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold serif text-amber-900 mb-4">Chef Portal</h2>
+                <p class="text-xl text-stone-600">Register new events and share your culinary expertise.</p>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-8 shadow-lg border border-amber-100">
+                <h3 class="text-2xl font-semibold mb-6 serif">Add New Event</h3>
+                <form id="event-form" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">Event Title</label>
+                            <input type="text" id="event-title" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">Chef Name</label>
+                            <input type="text" id="event-chef" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">Date</label>
+                            <input type="date" id="event-date" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">Time</label>
+                            <input type="text" id="event-time" placeholder="6:30 PM - 8:30 PM" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">Capacity</label>
+                            <input type="number" id="event-capacity" value="16" min="1" max="32" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Description / Menu</label>
+                        <textarea id="event-description" rows="4" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent" placeholder="Describe the class, cultural focus, and menu..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-6 rounded-lg transition">Register Event</button>
+                </form>
+                <div id="chef-message" class="mt-4 text-center hidden"></div>
+            </div>
+        </div>
+    </section>
 
-    // ---------- CALENDAR DATE PICKER ----------
-    const calState = { view: new Date(), selected: new Set() };
-    calState.view.setDate(1);
-    const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const fromYmd = str => { const [y,m,d] = str.split('-').map(Number); return new Date(y, m-1, d); };
-    const prettyDate = str => fromYmd(str).toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+    <!-- Modal for Registration -->
+    <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold serif mb-4">Join Event</h3>
+            <p id="modal-event-title" class="text-stone-600 mb-4"></p>
+            <form id="register-form">
+                <input type="hidden" id="register-event-id">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-stone-700 mb-1">Your Name</label>
+                    <input type="text" id="register-name" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-stone-700 mb-1">Email</label>
+                    <input type="email" id="register-email" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600">
+                </div>
+                <div class="flex space-x-3">
+                    <button type="submit" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white font-semibold py-2 px-4 rounded-lg">Confirm Join</button>
+                    <button type="button" id="close-modal" class="flex-1 bg-stone-300 hover:bg-stone-400 text-stone-800 font-semibold py-2 px-4 rounded-lg">Cancel</button>
+                </div>
+            </form>
+            <div id="register-message" class="mt-4 text-center hidden"></div>
+        </div>
+    </div>
 
-    function holidaysFor(y) {
-      const nov1 = new Date(y, 10, 1);
-      const tg = new Date(y, 10, 1 + ((4 - nov1.getDay() + 7) % 7) + 21);
-      return { [ymd(tg)]:'Thanksgiving', [`${y}-12-24`]:'Christmas Eve', [`${y}-12-25`]:'Christmas Day', [`${y}-12-31`]:"New Year's Eve", [`${y}-01-01`]:"New Year's Day" };
-    }
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center mb-4">
+                <i class="fas fa-utensils text-amber-500 text-2xl mr-2"></i>
+                <span class="text-2xl font-bold serif">Velvet Plate</span>
+            </div>
+            <p class="text-stone-400 mb-4">Celebrating African heritage, diaspora flavors, and the joy of cooking together.</p>
+            <p class="text-stone-500 text-sm">&copy; 2026 Velvet Plate. All rights reserved. Simulated demo using localStorage.</p>
+        </div>
+    </footer>
 
-    function renderCal() {
-      const v = calState.view, y = v.getFullYear(), m = v.getMonth();
-      const today = new Date(); today.setHours(0,0,0,0);
-      const hol = holidaysFor(y);
-      document.getElementById('calTitle').textContent = v.toLocaleDateString('en-US', { month:'long', year:'numeric' });
-      document.getElementById('calPrev').disabled = y === today.getFullYear() && m === today.getMonth();
+    <script>
+        // Sample events — Afro-centric & diverse
+        const sampleEvents = [
+            {
+                id: 'evt-1',
+                title: 'West African Jollof & Suya Night',
+                chef: 'Chef Amina Okonkwo',
+                date: '2026-12-12',
+                time: '6:30 PM - 8:30 PM',
+                description: 'Master Nigerian-style party jollof rice and spicy suya skewers. Learn the tomato base, spice blends, and the secrets that make jollof legendary. Includes plantains and a bottle of wine per couple.',
+                capacity: 16,
+                attendees: [
+                    { name: 'Malik Johnson', email: 'malik@example.com' },
+                    { name: 'Nia Williams', email: 'nia@example.com' }
+                ]
+            },
+            {
+                id: 'evt-2',
+                title: 'Caribbean Soul Food Feast',
+                chef: 'Chef Keisha Baptiste',
+                date: '2026-12-15',
+                time: '6:30 PM - 8:30 PM',
+                description: 'Jerk chicken, coconut rice & peas, fried plantains, and callaloo. Explore the African roots of Caribbean cooking with hands-on techniques and bold island spices.',
+                capacity: 14,
+                attendees: [
+                    { name: 'Jamal Carter', email: 'jamal@example.com' },
+                    { name: 'Aisha Rahman', email: 'aisha@example.com' },
+                    { name: 'Elena Cruz', email: 'elena@example.com' }
+                ]
+            },
+            {
+                id: 'evt-3',
+                title: 'Ethiopian Coffee Ceremony & Cooking',
+                chef: 'Chef Solomon Desta',
+                date: '2026-12-18',
+                time: '5:30 PM - 8:00 PM',
+                description: 'Experience the traditional coffee ceremony and prepare doro wat, injera, and vegetable dishes. Learn about communal dining and spice blends like berbere.',
+                capacity: 12,
+                attendees: []
+            },
+            {
+                id: 'evt-4',
+                title: 'Southern Soul Food Classics',
+                chef: 'Chef Marcus Greene',
+                date: '2026-12-20',
+                time: '6:30 PM - 8:30 PM',
+                description: 'Collard greens, black-eyed peas, fried catfish, cornbread, and peach cobbler. Honor the African American culinary tradition that shaped American comfort food.',
+                capacity: 16,
+                attendees: [
+                    { name: 'Tasha Brooks', email: 'tasha@example.com' }
+                ]
+            },
+            {
+                id: 'evt-5',
+                title: 'West African Plantains & Pepper Soup',
+                chef: 'Chef Fatou Diallo',
+                date: '2027-01-10',
+                time: '6:00 PM - 8:00 PM',
+                description: 'Prepare plantain dishes (kelewele, fried plantains) and a warming pepper soup. Focus on West African techniques, spice balance, and one-pot cooking methods.',
+                capacity: 12,
+                attendees: []
+            }
+        ];
 
-      let html = '<span></span>'.repeat(new Date(y, m, 1).getDay());
-      const days = new Date(y, m + 1, 0).getDate();
-      for (let d = 1; d <= days; d++) {
-        const date = new Date(y, m, d), key = ymd(date), past = date < today;
-        const sel = calState.selected.has(key), h = hol[key];
-        html += `<button type="button" data-date="${key}" ${past ? 'disabled' : ''} title="${h || ''}"
-          aria-pressed="${sel}" aria-label="${prettyDate(key)}${h ? ', ' + h : ''}"
-          class="relative h-10 rounded-lg text-sm transition
-          ${past ? 'text-stone-300 cursor-not-allowed' : sel ? 'bg-velvet-700 text-cream font-bold' : 'hover:bg-velvet-50 text-stone-800'}
-          ${+date === +today && !sel ? 'ring-1 ring-velvet-600' : ''}">${d}
-          ${h ? `<span class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ${sel ? 'bg-gold-300' : 'bg-gold-500'}"></span>` : ''}</button>`;
-      }
-      document.getElementById('calGrid').innerHTML = html;
-
-      const sorted = [...calState.selected].sort();
-      document.getElementById('calChips').innerHTML = sorted.length
-        ? sorted.map(k => `<span class="inline-flex items-center gap-1 bg-velvet-50 text-velvet-800 text-sm pl-3 pr-1 py-1 rounded-full">${prettyDate(k)}
-            <button type="button" data-remove="${k}" class="w-6 h-6 rounded-full hover:bg-velvet-100" aria-label="Remove ${prettyDate(k)}">×</button></span>`).join('')
-        : '<span class="text-sm text-stone-400">No dates selected yet</span>';
-    }
-    document.getElementById('calGrid').addEventListener('click', e => {
-      const b = e.target.closest('[data-date]'); if (!b || b.disabled) return;
-      const k = b.dataset.date;
-      calState.selected.has(k) ? calState.selected.delete(k) : calState.selected.add(k);
-      renderCal();
-    });
-    document.getElementById('calChips').addEventListener('click', e => {
-      const b = e.target.closest('[data-remove]'); if (b) { calState.selected.delete(b.dataset.remove); renderCal(); }
-    });
-    document.getElementById('calPrev').addEventListener('click', () => { calState.view.setMonth(calState.view.getMonth() - 1); renderCal(); });
-    document.getElementById('calNext').addEventListener('click', () => { calState.view.setMonth(calState.view.getMonth() + 1); renderCal(); });
-
-    function openQuote(pkg = '') {
-      quickForm.package.value = pkg;
-      quickForm.guests.value = slider.value;
-      document.getElementById('quoteModalPkg').textContent = pkg ? `Package: ${pkg}` : 'Tell us about your gathering and we\'ll call you with pricing.';
-      calState.selected.clear(); calState.view = new Date(); calState.view.setDate(1);
-      renderCal();
-      clearFieldErrors(quickForm);
-      showModal(quoteModal);
-      setTimeout(() => quickForm.name.focus(), 50);
-    }
-    document.addEventListener('click', e => {
-      const opener = e.target.closest('[data-open-quote]');
-      if (opener) { e.preventDefault(); openQuote(opener.dataset.pkg || ''); return; }
-      if (e.target.closest('[data-close]') || e.target === quoteModal || e.target === thanksModal) {
-        hideModal(quoteModal); hideModal(thanksModal);
-      }
-    });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideModal(quoteModal); hideModal(thanksModal); } });
-
-    function showThanks(name) {
-      hideModal(quoteModal);
-      document.getElementById('thanksName').textContent = name ? `, ${name.split(' ')[0]}` : '';
-      showModal(thanksModal);
-    }
-
-    // ---------- SEND TO ZAPIER (JSON) ----------
-    function buildPayload(form, source) {
-      const f = Object.fromEntries(new FormData(form).entries());
-      const dates = form === quickForm ? [...calState.selected].sort() : (f.date ? [f.date] : []);
-      return {
-        request_type: form === quickForm ? 'package_request' : 'quote_request',
-        source,
-        package: f.package || null,
-        guest_count: f.guests ? Number(f.guests) : null,
-        customer: {
-          name: (f.name || '').trim(),
-          email: (f.email || '').trim() || null,
-          phone: (f.phone || '').trim()
-        },
-        event: {
-          dates_needed: dates,                                  // ["2026-11-26", "2026-12-24"]
-          dates_needed_display: dates.map(prettyDate).join('; '),
-          city: f.city || null,
-          diet_preference: f.diet || null,
-          notes: f.notes || null
-        },
-        sms_consent: {
-          opted_in: f.sms_opt_in === 'yes',
-          phone: (f.phone || '').trim(),
-          consent_text: f.sms_opt_in === 'yes' ? form.querySelector('.sms-consent-text').textContent.replace(/\s+/g, ' ').trim() : null,
-          consented_at: f.sms_opt_in === 'yes' ? new Date().toISOString() : null,
-          privacy_policy_url: new URL('privacy.html', document.baseURI).href,
-          terms_url: new URL('terms.html#sms', document.baseURI).href
-        },
-        business: {
-          name: 'The Velvet Plate',
-          address: '5525 Hwy 53, Harvest, AL 35749',
-          phone: '(256) 555-0123'
-        },
-        submitted_at: new Date().toISOString(),
-        submitted_local: new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }),
-        page_url: location.href
-      };
-    }
-
-    async function sendToZapier(payload) {
-      if (ZAPIER_WEBHOOK_URL.includes('XXXXXXX')) {         // not set up yet
-        console.warn('Zapier webhook URL not set. JSON payload:', JSON.stringify(payload, null, 2));
-        return;
-      }
-      // JSON body sent without a custom Content-Type header so the browser makes a "simple"
-      // request (no CORS preflight). Zapier's Catch Hook still reads and parses the JSON.
-      const res = await fetch(ZAPIER_WEBHOOK_URL, { method: 'POST', body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error('Zapier responded ' + res.status);
-    }
-
-    // Every order needs: name, email, phone, package, guest count and date(s).
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    function clearFieldErrors(form) {
-      form.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
-      form.querySelectorAll('.field-msg').forEach(el => el.remove());
-      const box = form.querySelector('.formErr'); box.classList.add('hidden'); box.innerHTML = '';
-    }
-
-    function markField(el, msg) {
-      el.classList.add('field-error');
-      el.setAttribute('aria-invalid', 'true');
-      const note = document.createElement('p');
-      note.className = 'field-msg'; note.textContent = msg;
-      // calendar: put the note under the whole calendar box
-      const anchor = el.id === 'calGrid' ? el.parentElement : el;
-      anchor.insertAdjacentElement('afterend', note);
-    }
-
-    function validate(form) {
-      const today = ymd(new Date());
-      const v = name => (form[name] && form[name].value || '').trim();
-      const checks = [
-        ['name',    form.name,    v('name').length >= 2,                     'Name is required.'],
-        ['email',   form.email,   EMAIL_RE.test(v('email')),                 v('email') ? 'Enter a valid email, like name@example.com.' : 'Email is required.'],
-        ['phone',   form.phone,   v('phone').replace(/\D/g,'').length >= 10, v('phone') ? 'Enter a 10-digit phone number.' : 'Phone number is required.'],
-        ['package', form.package, !!v('package'),                            'Please choose a package.'],
-        ['guests',  form.guests,  Number(v('guests')) >= 1,                  'Number of guests is required.'],
-        form === quickForm
-          ? ['date', document.getElementById('calGrid'), calState.selected.size > 0, 'Pick at least one date on the calendar.']
-          : ['date', form.date, !!v('date') && v('date') >= today,          v('date') ? 'Date must be today or later.' : 'Event date is required.']
-      ];
-      clearFieldErrors(form);
-      const failed = checks.filter(c => !c[2]);
-      failed.forEach(([, el, , msg]) => markField(el, msg));
-      return failed.map(c => c[3]);
-    }
-
-    function showFormMessage(form, html) {
-      const box = form.querySelector('.formErr');
-      box.innerHTML = html;
-      box.classList.remove('hidden');
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      box.focus({ preventScroll: true });           // screen readers announce it
-    }
-
-    function wireForm(form, source) {
-      form.addEventListener('submit', async e => {
-        e.preventDefault();
-        const btn = form.querySelector('[type=submit]');
-        const problems = validate(form);
-        if (problems.length) {
-          showFormMessage(form, `<p class="font-bold mb-1">Please complete the required fields:</p>
-            <ul class="list-disc pl-5 space-y-0.5">${problems.map(m => `<li>${m}</li>`).join('')}</ul>`);
-          return;
+        function initStorage() {
+            if (!localStorage.getItem('velvetPlateEvents')) {
+                localStorage.setItem('velvetPlateEvents', JSON.stringify(sampleEvents));
+            }
         }
-        if (form.company_website.value) { form.reset(); showThanks(''); return; }   // spam trap
-        const label = btn.textContent, name = form.name.value.trim();
-        btn.disabled = true; btn.textContent = 'Sending...'; clearFieldErrors(form);
-        try {
-          await sendToZapier(buildPayload(form, source));
-          form.reset(); calState.selected.clear();
-          showThanks(name);
-        } catch (ex) {
-          console.error(ex);
-          showFormMessage(form, 'Sorry, that didn\'t go through. Please try again or call <a class="font-bold underline" href="tel:2565550123">(256) 555-0123</a>.');
-        } finally {
-          btn.disabled = false; btn.textContent = label;
+
+        function getEvents() {
+            return JSON.parse(localStorage.getItem('velvetPlateEvents') || '[]');
         }
-      });
-    }
-    function clearOne(el) {
-      if (!el.classList.contains('field-error')) return;
-      el.classList.remove('field-error'); el.removeAttribute('aria-invalid');
-      const anchor = el.id === 'calGrid' ? el.parentElement : el;
-      if (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains('field-msg')) anchor.nextElementSibling.remove();
-      const form = el.closest('form');
-      if (!form.querySelector('.field-error')) form.querySelector('.formErr').classList.add('hidden');
-    }
-    document.querySelectorAll('#quoteForm, #quickForm').forEach(f => {
-      f.addEventListener('input', e => clearOne(e.target));
-      f.addEventListener('change', e => clearOne(e.target));
-    });
-    document.getElementById('calGrid').addEventListener('click', e => { if (e.target.closest('[data-date]')) clearOne(e.currentTarget); });
-    wireForm(document.getElementById('quoteForm'), 'Main quote form');
-    wireForm(quickForm, 'Package request popup');
 
+        function saveEvents(events) {
+            localStorage.setItem('velvetPlateEvents', JSON.stringify(events));
+        }
 
-    // ---------- HOLIDAY COUNTDOWN ----------
-    function countdown() {
-      const now = new Date(), y = now.getFullYear();
-      // Thanksgiving = 4th Thursday of November
-      const nov1 = new Date(y, 10, 1);
-      const tg = new Date(y, 10, 1 + ((4 - nov1.getDay() + 7) % 7) + 21);
-      const events = [['Thanksgiving', tg], ['Christmas', new Date(y, 11, 25)], ["New Year's Day", new Date(y + 1, 0, 1)]];
-      const next = events.find(([, d]) => d >= new Date(now.toDateString()));
-      const days = Math.ceil((next[1] - now) / 86400000);
-      document.getElementById('countdown').textContent = `🍂 ${days} days until ${next[0]}. Reserve your feast today!`;
-    }
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        }
 
-    // ---------- MOBILE NAV ----------
-    const menuBtn = document.getElementById('menuBtn'), mobileLinks = document.getElementById('mobileLinks');
-    function setMenu(open) {
-      mobileLinks.classList.toggle('hidden', !open); mobileLinks.classList.toggle('flex', open);
-      menuBtn.textContent = open ? '✕' : '☰'; menuBtn.setAttribute('aria-expanded', open);
-    }
-    menuBtn.addEventListener('click', () => setMenu(mobileLinks.classList.contains('hidden')));
-    mobileLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+        function renderEvents() {
+            const container = document.getElementById('events-container');
+            const events = getEvents();
+            
+            if (events.length === 0) {
+                container.innerHTML = '<p class="col-span-full text-center text-stone-500">No events scheduled yet. Chefs can add events via the Chef Portal.</p>';
+                return;
+            }
 
-    // ---------- FALLING LEAVES / SNOW ----------
-    function flake() {
-      const winter = new Date().getMonth() >= 11 || new Date().getMonth() <= 1;
-      const el = document.createElement('div');
-      el.className = 'snow';
-      el.textContent = winter ? '❄' : ['🍂','🍁'][Math.random() * 2 | 0];
-      el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (10 + Math.random() * 14) + 'px';
-      el.style.animationDuration = (6 + Math.random() * 6) + 's';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 12000);
-    }
-    // fewer leaves on small screens so they don't crowd the content
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      setInterval(flake, window.innerWidth < 640 ? 2200 : 900);
+            container.innerHTML = events.map(event => {
+                const spotsLeft = event.capacity - event.attendees.length;
+                const isSoldOut = spotsLeft <= 0;
+                const statusClass = isSoldOut ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700';
+                const statusText = isSoldOut ? 'Sold Out' : `${spotsLeft} spots left`;
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-    // ---------- LOAD menu.json ----------
-    function showLoadMessage(html) {
-      const box = `<div class="col-span-full text-center py-10 px-4 rounded-2xl">${html}</div>`;
-      document.getElementById('menuGrid').innerHTML = box;
-      document.getElementById('packageGrid').innerHTML = box;
-    }
+                return `
+                    <div class="event-card bg-white rounded-xl shadow-md overflow-hidden border border-stone-200">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-sm font-medium text-amber-700">${formatDate(event.date)}</span>
+                                <span class="text-xs px-2 py-1 rounded-full ${statusClass}">${statusText}</span>
+                            </div>
+                            <h3 class="text-xl font-bold serif mb-2">${event.title}</h3>
+                            <p class="text-sm text-stone-600 mb-2"><i class="fas fa-user-chef mr-1"></i> ${event.chef}</p>
+                            <p class="text-sm text-stone-500 mb-3"><i class="far fa-clock mr-1"></i> ${event.time}</p>
+                            <p class="text-stone-600 text-sm mb-4 line-clamp-3">${event.description}</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-stone-500">${event.attendees.length} registered</span>
+                                <button onclick="openRegisterModal('${event.id}')" 
+                                    class="px-4 py-2 rounded-lg text-sm font-medium ${isSoldOut ? 'bg-stone-300 text-stone-500 cursor-not-allowed' : 'bg-amber-700 hover:bg-amber-800 text-white'}"
+                                    ${isSoldOut ? 'disabled' : ''}>
+                                    ${isSoldOut ? 'Sold Out' : 'Join Class'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
-    // Reads the file text, forgiving common hand-editing slips.
-    function parseMenuText(text) {
-      text = text.replace(/^﻿/, '');                 // invisible marker Windows Notepad adds
-      try { return JSON.parse(text); }
-      catch (firstErr) {
-        const fixed = text
-          .replace(/^\s*\/\/.*$/gm, '')                    // // comment lines
-          .replace(/,(\s*[\]}])/g, '$1');                  // comma before ] or }
-        try {
-          const d = JSON.parse(fixed);
-          console.warn('menu.json has small formatting slips (loaded anyway):', firstErr.message);
-          return d;
-        } catch { throw firstErr; }
-      }
-    }
+        function openRegisterModal(eventId) {
+            const events = getEvents();
+            const event = events.find(e => e.id === eventId);
+            if (!event || event.attendees.length >= event.capacity) return;
 
-    function applyMenu(data) {
-      if (!data || !Array.isArray(data.items)) throw new Error('menu.json needs an "items" list.');
-      menu = data.items
-        .filter(i => i && i.available !== false)
-        .map(i => ({ cat: i.category, name: i.name, desc: i.description || '', img: i.image || '', emoji: i.emoji || '🍽️',
-                     diet: DIET_CODE[String(i.diet || '').toLowerCase()] }));
-      // categories: use the list if given, otherwise build it from the items
-      const cats = Array.isArray(data.categories) && data.categories.length
-        ? data.categories : [...new Set(menu.map(i => i.cat).filter(Boolean))];
-      categories = ['All', ...cats];
-      activeCat = 'All';
-      packages = (Array.isArray(data.packages) ? data.packages : [])
-        .filter(k => k && k.available !== false)
-        .map(k => ({ name: k.name, serves: k.serves || '', min: Number(k.minGuests) || 0, max: Number(k.maxGuests) || 0,
-                     items: k.includes || [], veg: k.plantBasedOption || '', featured: !!k.featured, vegan: !!k.vegan,
-                     img: k.image || '', emoji: k.emoji || '🍽️' }));
-      renderMenu(); updateGuests(); fillPackageDropdown();
-    }
+            document.getElementById('register-event-id').value = eventId;
+            document.getElementById('modal-event-title').textContent = event.title;
+            document.getElementById('register-name').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-message').classList.add('hidden');
+            document.getElementById('register-modal').classList.remove('hidden');
+            document.getElementById('register-modal').classList.add('flex');
+        }
 
-    // Lets you preview by double-clicking the page: pick menu.json and it loads (nothing is uploaded anywhere).
-    function offerLocalPicker() {
-      showLoadMessage(`
-        <p class="font-bold text-velvet-700">Browsers don't let a page read menu.json when it's opened straight from your computer.</p>
-        <p class="text-sm opacity-70 mt-1 mb-4">Once both files are on your website this happens automatically. To preview now, pick the file:</p>
-        <label class="inline-block cursor-pointer bg-gold-400 hover:bg-gold-300 text-velvet-900 font-bold px-6 py-3 rounded-full">
-          Choose menu.json
-          <input type="file" accept=".json,application/json" class="hidden menu-picker" />
-        </label>`);
-      document.querySelectorAll('.menu-picker').forEach(inp => inp.addEventListener('change', async e => {
-        const file = e.target.files[0]; if (!file) return;
-        try { applyMenu(parseMenuText(await file.text())); }
-        catch (err) { showMenuError(err); }
-      }));
-    }
+        function closeModal() {
+            document.getElementById('register-modal').classList.add('hidden');
+            document.getElementById('register-modal').classList.remove('flex');
+        }
 
-    function showMenuError(err) {
-      console.error('menu.json problem:', err);
-      showLoadMessage(`<p class="font-bold text-velvet-700">menu.json has a typo, often a missing comma, quote, or bracket.</p>
-        <p class="text-sm opacity-70 mt-1">${String(err.message).replace(/</g, '&lt;')}</p>
-        <p class="text-xs opacity-60 mt-2">Tip: paste the file into jsonlint.com to find the exact spot.</p>`);
-    }
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
 
-    async function loadMenu() {
-      showLoadMessage('<p class="opacity-70">Loading the holiday menu…</p>');
-      if (location.protocol === 'file:') { offerLocalPicker(); return; }
+        document.getElementById('close-modal').addEventListener('click', closeModal);
 
-      // try the configured name, then common capitalizations (web servers are case-sensitive)
-      const names = [...new Set([MENU_JSON_URL, 'menu.json', 'Menu.json', 'MENU.json'])];
-      let text = null, lastErr = null;
-      for (const name of names) {
-        try {
-          const url = new URL(name, document.baseURI);
-          url.searchParams.set('v', Date.now());          // always get the latest edits
-          const res = await fetch(url, { cache: 'no-store' });
-          if (res.ok) { text = await res.text(); break; }
-          lastErr = lastErr || new Error(`${name}: HTTP ${res.status}`);
-        } catch (err) { lastErr = lastErr || err; }
-      }
-      if (text === null) {
-        console.error('Could not load menu.json:', lastErr);
-        showLoadMessage(`<p class="font-bold text-velvet-700">We couldn't find menu.json.</p>
-          <p class="text-sm opacity-70 mt-1">Make sure it's uploaded to the same folder as this page and named exactly <code>menu.json</code>.</p>
-          <p class="text-xs opacity-60 mt-2">${String(lastErr && lastErr.message).replace(/</g, '&lt;')}</p>`);
-        return;
-      }
-      try { applyMenu(parseMenuText(text)); }
-      catch (err) { showMenuError(err); }
-    }
+        document.getElementById('register-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'register-modal') closeModal();
+        });
 
-    document.querySelector('#quoteForm [name=date]').min = ymd(new Date());
-    fillPackageDropdown(); countdown(); loadMenu();
-  </script>
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const eventId = document.getElementById('register-event-id').value;
+            const name = document.getElementById('register-name').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+
+            if (!name || !email) return;
+
+            const events = getEvents();
+            const eventIndex = events.findIndex(e => e.id === eventId);
+            
+            if (eventIndex === -1) return;
+
+            const event = events[eventIndex];
+            if (event.attendees.length >= event.capacity) {
+                document.getElementById('register-message').textContent = 'Sorry, this event is now sold out.';
+                document.getElementById('register-message').className = 'mt-4 text-center text-red-600';
+                document.getElementById('register-message').classList.remove('hidden');
+                return;
+            }
+
+            if (event.attendees.some(a => a.email.toLowerCase() === email.toLowerCase())) {
+                document.getElementById('register-message').textContent = 'You are already registered for this event.';
+                document.getElementById('register-message').className = 'mt-4 text-center text-amber-600';
+                document.getElementById('register-message').classList.remove('hidden');
+                return;
+            }
+
+            event.attendees.push({ name, email });
+            events[eventIndex] = event;
+            saveEvents(events);
+
+            document.getElementById('register-message').textContent = 'Successfully registered! See you there.';
+            document.getElementById('register-message').className = 'mt-4 text-center text-green-600';
+            document.getElementById('register-message').classList.remove('hidden');
+
+            setTimeout(() => {
+                closeModal();
+                renderEvents();
+            }, 1500);
+        });
+
+        document.getElementById('event-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('event-title').value.trim();
+            const chef = document.getElementById('event-chef').value.trim();
+            const date = document.getElementById('event-date').value;
+            const time = document.getElementById('event-time').value.trim();
+            const capacity = parseInt(document.getElementById('event-capacity').value);
+            const description = document.getElementById('event-description').value.trim();
+
+            if (!title || !chef || !date || !time || !description) return;
+
+            const events = getEvents();
+            const newEvent = {
+                id: 'evt-' + Date.now(),
+                title,
+                chef,
+                date,
+                time,
+                description,
+                capacity,
+                attendees: []
+            };
+
+            events.push(newEvent);
+            saveEvents(events);
+
+            document.getElementById('event-form').reset();
+            document.getElementById('event-capacity').value = 16;
+
+            const msg = document.getElementById('chef-message');
+            msg.textContent = 'Event registered successfully!';
+            msg.className = 'mt-4 text-center text-green-600';
+            msg.classList.remove('hidden');
+
+            setTimeout(() => {
+                msg.classList.add('hidden');
+            }, 3000);
+
+            renderEvents();
+            document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        initStorage();
+        renderEvents();
+
+        document.getElementById('event-date').min = new Date().toISOString().split('T')[0];
+    </script>
 </body>
 </html>
