@@ -1,428 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Velvet Plate | Afro-Centric Culinary Experiences & Cooking Classes</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
-        .hero-bg { 
-            background: linear-gradient(135deg, rgba(20,10,0,0.7), rgba(90,40,10,0.55)), 
-            url('https://images.pexels.com/photos/36707708/pexels-photo-36707708.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover; 
-        }
-        .event-card:hover { transform: translateY(-4px); transition: all 0.3s ease; }
-        .gold { color: #d4a017; }
-        .terracotta { color: #c2410c; }
-        .deep-green { color: #166534; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Plate Cooking Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* VOICE: warm, communal, proud — a supper club host welcoming you in
+   IDEA: a velvet plum tablecloth on a cocoa-wood table, kente selvedge on its edges
+   PICTURE: real food photography under a plum wash
+   COLOUR and TYPE: plum purple dominant, cocoa brown support, gold accent; DM Serif Display + Outfit
+   LAYOUT: plum hero band, white working sections, cocoa groups band, lavender portal, cocoa footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d16);--ink:light-dark(#22142a,#f3ecf5);--mut:light-dark(#62566a,#b9aabd);--soft:light-dark(#f4eef8,#1f1424);--card:light-dark(#ffffff,#1b1220);--line:light-dark(#e2d6ea,#3a2a40);--plum:#4a1f5c;--plum2:light-dark(#6d2f8a,#c79be0);--cocoa:#3b2417;--brown:#7a4a2a;--sun:#e2a72e;--hib:#7a4a2a;--leaf:#6d2f8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kente{height:10px;background:repeating-linear-gradient(90deg,var(--sun) 0 28px,#7a4a2a 28px 40px,#6d2f8a 40px 52px,#111 52px 58px,var(--sun) 58px 70px,#4a1f5c 70px 96px)}
+.lede{color:var(--mut);max-width:62ch;margin:10px 0 0;font-size:17px}
+.small{font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid transparent;font:600 15px Outfit,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.b-sun{background:var(--sun);color:#1a1405}.b-ind{background:var(--plum);color:#fff}.b-ind:hover{background:#6d2f8a}.b-ghost{background:transparent;border-color:currentColor;color:inherit}.b-off{background:var(--line);color:var(--mut);cursor:not-allowed}
+input,select,textarea{width:100%;font:16px Outfit,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+label.f{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;background:var(--card)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chip:has(input:checked){background:var(--plum);border-color:var(--plum);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-stone-50 text-stone-800">
-    <!-- Header -->
-    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-amber-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <i class="fas fa-utensils text-amber-700 text-2xl mr-2"></i>
-                    <span class="text-2xl font-bold serif text-amber-900">Velvet Plate</span>
-                </div>
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#home" class="text-stone-700 hover:text-amber-700 transition">Home</a>
-                    <a href="#about" class="text-stone-700 hover:text-amber-700 transition">About</a>
-                    <a href="#events" class="text-stone-700 hover:text-amber-700 transition">Events</a>
-                    <a href="#chef" class="text-stone-700 hover:text-amber-700 transition">Chef Portal</a>
-                </nav>
-                <button id="mobile-menu-btn" class="md:hidden text-stone-700">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
-            <div class="px-4 py-2 space-y-2">
-                <a href="#home" class="block py-2 text-stone-700 hover:text-amber-700">Home</a>
-                <a href="#about" class="block py-2 text-stone-700 hover:text-amber-700">About</a>
-                <a href="#events" class="block py-2 text-stone-700 hover:text-amber-700">Events</a>
-                <a href="#chef" class="block py-2 text-stone-700 hover:text-amber-700">Chef Portal</a>
-            </div>
-        </div>
-    </header>
+<body>
 
-    <!-- Hero -->
-    <section id="home" class="hero-bg text-white py-32">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h1 class="text-5xl md:text-6xl font-bold serif mb-4">Cooking that celebrates culture & community.</h1>
-            <p class="text-xl md:text-2xl mb-8 opacity-95">Hands-on classes rooted in African, Caribbean, and diaspora flavors. Learn from talented, diverse chefs.</p>
-            <a href="#events" class="inline-block bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-8 rounded-full transition text-lg shadow-lg">View Upcoming Events</a>
-        </div>
-    </section>
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:24px 'DM Serif Display',serif;color:var(--ink);text-decoration:none}
+.logo i{color:var(--plum2)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--soft)}
+.nav a.cta{background:var(--plum);color:#fff}
+#mbtn{display:none;background:none;border:0;color:var(--ink);font-size:22px;width:44px;height:44px;cursor:pointer}
+@media(max-width:900px){#mbtn{display:block}.nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--line)}.nav.open{display:flex}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><i class="fas fa-utensils"></i>Velvet Plate</a>
+    <button id="mbtn" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <nav class="nav" id="nav">
+      <a href="#classes">Classes</a>
+      <a href="#menus">Season menus</a>
+      <a href="#interest">Request a class</a>
+      <a href="#groups">Class groups</a>
+      <a href="#about">About</a>
+      <a href="#chef" class="cta">Host a class</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- About -->
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold serif text-amber-900 mb-4">About Velvet Plate</h2>
-                <p class="text-xl text-stone-600 max-w-3xl mx-auto">Where African heritage, Caribbean soul, and global diaspora traditions meet in the kitchen. Our classes celebrate diversity, storytelling, and the joy of cooking together.</p>
-            </div>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h3 class="text-2xl font-semibold serif mb-4">Our Mission</h3>
-                    <p class="text-stone-600 leading-relaxed mb-4">Velvet Plate is dedicated to sharing the rich culinary traditions of the African diaspora. From West African jollof and suya to Southern soul food, Caribbean spices, and Ethiopian flavors — we create spaces where culture is tasted, learned, and passed on.</p>
-                    <p class="text-stone-600 leading-relaxed">Our chefs represent a spectrum of backgrounds. Every class is hands-on, intimate, and designed so guests of all skill levels leave with new skills, recipes, and a deeper connection to food and community.</p>
-                </div>
-                <div class="bg-amber-50 p-8 rounded-lg border-l-4 border-amber-700">
-                    <h3 class="text-2xl font-semibold serif mb-4">Why Choose Us?</h3>
-                    <ul class="space-y-3 text-stone-700">
-                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Instruction from diverse, professional chefs</li>
-                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Authentic African & diaspora recipes and techniques</li>
-                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Small classes for personal guidance</li>
-                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> All ingredients, spices, and equipment provided</li>
-                        <li class="flex items-start"><i class="fas fa-check-circle text-amber-700 mt-1 mr-3"></i> Celebrate culture while you cook and connect</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Events -->
-    <section id="events" class="py-20 bg-stone-50">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold serif text-amber-900 mb-4">Upcoming Classes & Events</h2>
-                <p class="text-xl text-stone-600">Reserve your spot and cook with us.</p>
-            </div>
-            <div id="events-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Events loaded by JS -->
-            </div>
-            <div class="text-center mt-12">
-                <p class="text-stone-500 text-sm">All registrations are simulated and stored locally in your browser.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Chef Portal -->
-    <section id="chef" class="py-20 bg-white">
-        <div class="max-w-4xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold serif text-amber-900 mb-4">Chef Portal</h2>
-                <p class="text-xl text-stone-600">Register new events and share your culinary expertise.</p>
-            </div>
-            <div class="bg-amber-50 rounded-xl p-8 shadow-lg border border-amber-100">
-                <h3 class="text-2xl font-semibold mb-6 serif">Add New Event</h3>
-                <form id="event-form" class="space-y-4">
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1">Event Title</label>
-                            <input type="text" id="event-title" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1">Chef Name</label>
-                            <input type="text" id="event-chef" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
-                        </div>
-                    </div>
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1">Date</label>
-                            <input type="date" id="event-date" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1">Time</label>
-                            <input type="text" id="event-time" placeholder="6:30 PM - 8:30 PM" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1">Capacity</label>
-                            <input type="number" id="event-capacity" value="16" min="1" max="32" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-stone-700 mb-1">Description / Menu</label>
-                        <textarea id="event-description" rows="4" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-transparent" placeholder="Describe the class, cultural focus, and menu..."></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-6 rounded-lg transition">Register Event</button>
-                </form>
-                <div id="chef-message" class="mt-4 text-center hidden"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modal for Registration -->
-    <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
-            <h3 class="text-2xl font-bold serif mb-4">Join Event</h3>
-            <p id="modal-event-title" class="text-stone-600 mb-4"></p>
-            <form id="register-form">
-                <input type="hidden" id="register-event-id">
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Your Name</label>
-                    <input type="text" id="register-name" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600">
-                </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Email</label>
-                    <input type="email" id="register-email" required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-600">
-                </div>
-                <div class="flex space-x-3">
-                    <button type="submit" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white font-semibold py-2 px-4 rounded-lg">Confirm Join</button>
-                    <button type="button" id="close-modal" class="flex-1 bg-stone-300 hover:bg-stone-400 text-stone-800 font-semibold py-2 px-4 rounded-lg">Cancel</button>
-                </div>
-            </form>
-            <div id="register-message" class="mt-4 text-center hidden"></div>
-        </div>
+<style>
+.hero{position:relative;color:#fff;background:#2a1233;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(42,14,52,.94) 0%,rgba(74,31,92,.82) 45%,rgba(59,36,23,.35) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,640px)}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero p{font-size:18px;opacity:.94;max-width:52ch;margin:16px 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
+.stats b{display:block;font:34px 'DM Serif Display',serif;color:var(--sun)}
+.stats span{font-size:14px;opacity:.88}
+.stack3{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:rotate(-2deg)}
+.stack3 figure{margin:0;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);aspect-ratio:4/5;background:linear-gradient(135deg,#6d2f8a,#7a4a2a)}
+.stack3 figure:first-child{grid-row:span 2;aspect-ratio:auto}
+.stack3 figure:nth-child(3){transform:translateY(-6px)}
+.stack3 img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.stack3{transform:none;max-width:520px}}
+</style>
+<section class="hero band" id="home">
+  <img src="https://images.pexels.com/photos/36707708/pexels-photo-36707708.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" onerror="this.onerror=null;this.src='https://pd.w.org/2026/03/73869b425dd7717c7.16755803.jpg'">
+  <div class="wrap">
+    <div>
+      <h1>Cook the flavours of Africa and the diaspora, together.</h1>
+      <p>Hands-on classes in West African, Caribbean, Ethiopian, Southern soul and Afro-Latin cooking, hosted at Velvet Plate and taught by chefs who grew up with these dishes.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#classes" class="btn b-sun"><i class="fas fa-calendar-days"></i>See upcoming classes</a>
+        <a href="#interest" class="btn b-ghost">Tell us what to teach next</a>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
+    <div class="stack3" id="heropics"></div>
+  </div>
+</section>
+<div class="kente"></div>
 
-    <!-- Footer -->
-    <footer class="bg-stone-900 text-white py-12">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <div class="flex justify-center items-center mb-4">
-                <i class="fas fa-utensils text-amber-500 text-2xl mr-2"></i>
-                <span class="text-2xl font-bold serif">Velvet Plate</span>
-            </div>
-            <p class="text-stone-400 mb-4">Celebrating African heritage, diaspora flavors, and the joy of cooking together.</p>
-            <p class="text-stone-500 text-sm">&copy; 2026 Velvet Plate. All rights reserved. Simulated demo using localStorage.</p>
+<style>
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,31,92,.18)}
+.card .hd{position:relative;height:200px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:16px 18px;isolation:isolate}
+.card .hd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.card:hover .hd img{transform:scale(1.05)}
+.card .hd::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,14,52,0) 35%,rgba(42,14,52,.88))}
+.card .hd .tag{position:absolute;top:12px;right:12px}
+.card .hd .d{font:26px 'DM Serif Display',serif;line-height:1}.card .hd .d small{display:block;font:500 13px Outfit,sans-serif;opacity:.92;margin-top:4px}
+.card .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.card .meta i{width:16px;color:var(--plum2)}
+.dish{font-size:14px;color:var(--mut)}
+.card .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.price{font:24px 'DM Serif Display',serif;white-space:nowrap}.price small{font:13px Outfit,sans-serif;color:var(--mut)}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
+@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters>:first-child{grid-column:1/-1}}
+</style>
+<section class="band" id="classes">
+  <div class="wrap">
+    <h2>Upcoming classes</h2>
+    <p class="lede">Every class is hands-on, all ingredients and aprons are provided, and you leave with the recipes. Pick a date, bring a friend or come solo.</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search dishes, chefs or classes" aria-label="Search classes">
+      <select id="fc" aria-label="Filter by cuisine"><option value="">All cuisines</option></select>
+      <select id="fl" aria-label="Filter by skill level"><option value="">Any skill level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>All levels</option></select>
+    </div>
+    <div class="grid" id="list"></div>
+    <p class="small" style="margin-top:18px">Classes, chefs and sign-up counts shown are sample content for this demo. Bookings and forms are saved only in this browser.</p>
+  </div>
+</section>
+
+<style>
+#menus{background:var(--soft)}
+.mtab{width:100%;border-collapse:collapse;margin-top:24px;background:var(--card);border-radius:14px;overflow:hidden}
+.mtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 14px;border-bottom:2px solid var(--line)}
+.mtab td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.mtab td:first-child b{font-family:'DM Serif Display',serif;font-weight:400;font-size:18px}
+</style>
+<section class="band" id="menus">
+  <div class="wrap">
+    <h2>This season's menus</h2>
+    <p class="lede">What you'll cook in each class, course by course. Dietary swaps are noted; tell us about allergies when you book.</p>
+    <table class="mtab stack"><thead><tr><th>Class</th><th>Starter</th><th>Main</th><th>Side</th><th>Sweet or sip</th><th>Dietary</th></tr></thead><tbody id="mbody"></tbody></table>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.form{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.panel{background:var(--soft);border-radius:18px;padding:24px}
+.hrow{display:grid;grid-template-columns:9em 1fr 2.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.hrow .bar{height:10px}.hrow .bar i{background:linear-gradient(90deg,var(--plum2),#7a4a2a)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="interest">
+  <div class="wrap two">
+    <div>
+      <h2>Request a class</h2>
+      <p class="lede">Don't see the class you want? Tell us what you'd love to cook and when you're free. We use these requests to book chefs and set the calendar, and we'll email you when a match opens.</p>
+      <form class="form" id="iform" style="margin-top:24px">
+        <div class="row">
+          <div><label class="f" for="iname">Your name</label><input id="iname" name="name" required autocomplete="name"></div>
+          <div><label class="f" for="iemail">Email</label><input id="iemail" name="email" type="email" required autocomplete="email"></div>
         </div>
-    </footer>
+        <div><span class="f">Cuisines you're interested in</span><div class="chips" id="icuis"></div></div>
+        <div><span class="f">Class format</span><div class="chips" id="ifmt"></div></div>
+        <div class="row">
+          <div><label class="f" for="ilvl">Your cooking level</label><select id="ilvl" name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div><label class="f" for="itime">Best time</label><select id="itime" name="time"><option>Weekday evenings</option><option>Weekend daytime</option><option>Weekend evenings</option><option>Anytime</option></select></div>
+          <div><label class="f" for="iparty">Usually booking for</label><select id="iparty" name="party"><option>Just me</option><option>2 people</option><option>3–6 people</option><option>A private group of 7+</option></select></div>
+        </div>
+        <div><span class="f">Dietary needs</span><div class="chips" id="idiet"></div></div>
+        <div><label class="f" for="idish">A dish you'd love to learn</label><input id="idish" name="dish" placeholder="e.g. egusi soup, oxtail, doubles, injera from scratch"></div>
+        <label class="chip" style="border-radius:12px;width:fit-content"><input type="checkbox" name="joingroups" checked> Add me to the class groups that match my cuisines</label>
+        <div><button class="btn b-ind" type="submit"><i class="fas fa-paper-plane"></i>Send my request</button></div>
+      </form>
+    </div>
+    <aside class="panel">
+      <h3>What guests are asking for</h3>
+      <p class="small">Live tally of requests, including sample entries. Chefs see this when planning.</p>
+      <div id="tally"></div>
+      <h3 style="margin-top:22px;font-size:18px">Most requested dishes</h3>
+      <div id="dishes" class="chips" style="margin-top:10px"></div>
+    </aside>
+  </div>
+</section>
 
-    <script>
-        // Sample events — Afro-centric & diverse
-        const sampleEvents = [
-            {
-                id: 'evt-1',
-                title: 'West African Jollof & Suya Night',
-                chef: 'Chef Amina Okonkwo',
-                date: '2026-12-12',
-                time: '6:30 PM - 8:30 PM',
-                description: 'Master Nigerian-style party jollof rice and spicy suya skewers. Learn the tomato base, spice blends, and the secrets that make jollof legendary. Includes plantains and a bottle of wine per couple.',
-                capacity: 16,
-                attendees: [
-                    { name: 'Malik Johnson', email: 'malik@example.com' },
-                    { name: 'Nia Williams', email: 'nia@example.com' }
-                ]
-            },
-            {
-                id: 'evt-2',
-                title: 'Caribbean Soul Food Feast',
-                chef: 'Chef Keisha Baptiste',
-                date: '2026-12-15',
-                time: '6:30 PM - 8:30 PM',
-                description: 'Jerk chicken, coconut rice & peas, fried plantains, and callaloo. Explore the African roots of Caribbean cooking with hands-on techniques and bold island spices.',
-                capacity: 14,
-                attendees: [
-                    { name: 'Jamal Carter', email: 'jamal@example.com' },
-                    { name: 'Aisha Rahman', email: 'aisha@example.com' },
-                    { name: 'Elena Cruz', email: 'elena@example.com' }
-                ]
-            },
-            {
-                id: 'evt-3',
-                title: 'Ethiopian Coffee Ceremony & Cooking',
-                chef: 'Chef Solomon Desta',
-                date: '2026-12-18',
-                time: '5:30 PM - 8:00 PM',
-                description: 'Experience the traditional coffee ceremony and prepare doro wat, injera, and vegetable dishes. Learn about communal dining and spice blends like berbere.',
-                capacity: 12,
-                attendees: []
-            },
-            {
-                id: 'evt-4',
-                title: 'Southern Soul Food Classics',
-                chef: 'Chef Marcus Greene',
-                date: '2026-12-20',
-                time: '6:30 PM - 8:30 PM',
-                description: 'Collard greens, black-eyed peas, fried catfish, cornbread, and peach cobbler. Honor the African American culinary tradition that shaped American comfort food.',
-                capacity: 16,
-                attendees: [
-                    { name: 'Tasha Brooks', email: 'tasha@example.com' }
-                ]
-            },
-            {
-                id: 'evt-5',
-                title: 'West African Plantains & Pepper Soup',
-                chef: 'Chef Fatou Diallo',
-                date: '2027-01-10',
-                time: '6:00 PM - 8:00 PM',
-                description: 'Prepare plantain dishes (kelewele, fried plantains) and a warming pepper soup. Focus on West African techniques, spice balance, and one-pot cooking methods.',
-                capacity: 12,
-                attendees: []
-            }
-        ];
+<style>
+.groups{background:var(--cocoa);color:#fff;background-image:radial-gradient(circle at 20px 20px,rgba(226,167,46,.08) 3px,transparent 4px);background-size:40px 40px}
+.groups .lede{color:#e9d9cc}
+.gcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gcard .gp{height:130px;position:relative;background:linear-gradient(135deg,#6d2f8a,#7a4a2a)}
+.gcard .gp img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .gb{padding:0 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gcard .ic{margin-top:-24px;position:relative;border:3px solid var(--cocoa)}
+.gcard .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:#1a1405;font-size:20px}
+.gcard p{margin:0;color:#e9d9cc;font-size:15px}
+.gcard .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;flex-wrap:wrap}
+.joined{background:#6d2f8a;color:#fff}
+</style>
+<section class="band groups" id="groups">
+  <div class="wrap">
+    <h2>Join a class group</h2>
+    <p class="lede">Groups get first access to new dates, members-only cook-alongs and a shared recipe list. Join as many as you like and leave anytime.</p>
+    <div class="grid" id="glist" style="margin-top:26px"></div>
+  </div>
+</section>
+<div class="kente"></div>
 
-        function initStorage() {
-            if (!localStorage.getItem('velvetPlateEvents')) {
-                localStorage.setItem('velvetPlateEvents', JSON.stringify(sampleEvents));
-            }
-        }
+<style>
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:26px}
+.about div{border-top:4px solid var(--plum);padding-top:14px}
+.about div:nth-child(2){border-color:var(--sun)}.about div:nth-child(3){border-color:#7a4a2a}.about div:nth-child(4){border-color:#6d2f8a}
+.about-pics{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:28px}
+.about-pics figure{margin:0;border-radius:18px;overflow:hidden;height:300px;background:linear-gradient(135deg,#4a1f5c,#7a4a2a)}
+.about-pics img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.about-pics{grid-template-columns:1fr}.about-pics figure{height:220px}}
+.credit{font-size:13px;color:var(--mut);margin-top:10px}.credit a{color:inherit}
+.about p{margin:6px 0 0;color:var(--mut)}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>About Velvet Plate</h2>
+    <p class="lede">Velvet Plate shares the culinary traditions of the African diaspora: from West African jollof and suya to Southern soul food, Caribbean spice and Ethiopian berbere. We create spaces where culture is tasted, learned and passed on.</p>
+    <div class="about">
+      <div><h3>Diverse chefs</h3><p>Our chefs represent a spectrum of backgrounds and teach the food they know best.</p></div>
+      <div><h3>Small classes</h3><p>Twelve to sixteen seats in most classes, so everyone gets hands-on guidance.</p></div>
+      <div><h3>Everything provided</h3><p>Ingredients, spices, aprons and equipment are ready at your station.</p></div>
+      <div><h3>Food and story</h3><p>Every dish comes with the history and the people behind it.</p></div>
+    </div>
+    <div class="about-pics">
+      <figure><img data-pic="kitchen" alt="A cook working behind a knife and cutting board"></figure>
+      <figure><img data-pic="spices" alt="Ceramic bowls of spices at a market stall"></figure>
+    </div>
+    <p class="credit">Photos: CC0 from the <a href="https://wordpress.org/photos/">WordPress Photo Directory</a> by Iyundhu Kennedy, Md Limon Miah, Joan Namunina, Yam B Chhetri, Faisal Ahammad, Mohammed Kateregga, laban256, Roberto Vazquez and Nilo Velez; hero image from Pexels.</p>
+  </div>
+</section>
 
-        function getEvents() {
-            return JSON.parse(localStorage.getItem('velvetPlateEvents') || '[]');
-        }
+<style>
+#chef{background:var(--soft)}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:20px;margin:0;background:var(--card);display:grid;gap:16px}
+legend{font:22px 'DM Serif Display',serif;padding:0 8px}
+legend small{display:block;font:13px Outfit,sans-serif;color:var(--mut)}
+.q{display:grid;gap:6px}
+.req{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.req li{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.req .st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.st.pending{background:#fff3c4;color:#6b4e00}.st.approved{background:#d4f0de;color:#0e5130}.st.declined{background:#fbd5da;color:#7a0f1d}
+.req .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+</style>
+<section class="band" id="chef">
+  <div class="wrap two">
+    <div>
+      <h2>Host a class at Velvet Plate</h2>
+      <p class="lede">Chefs, propose a class and answer a few questions so we can prepare the kitchen, source ingredients and set pricing. Our team reviews every proposal and replies within three business days.</p>
+      <form class="form" id="cform" style="margin-top:24px">
+        <fieldset>
+          <legend>1. About you</legend>
+          <div class="row">
+            <div><label class="f" for="cname">Chef name</label><input id="cname" name="chef" required></div>
+            <div><label class="f" for="cemail">Email</label><input id="cemail" name="email" type="email" required></div>
+            <div><label class="f" for="cphone">Phone</label><input id="cphone" name="phone" type="tel"></div>
+          </div>
+          <div class="row">
+            <div><label class="f" for="cexp">Years cooking professionally</label><select id="cexp" name="exp"><option>Under 2 years</option><option>2–5 years</option><option>5–10 years</option><option>10+ years</option></select></div>
+            <div><label class="f" for="ctaught">Have you taught a class before?</label><select id="ctaught" name="taught"><option>Yes, many times</option><option>A few times</option><option>No, this would be my first</option></select></div>
+            <div><label class="f" for="ccert">Food handler certification?</label><select id="ccert" name="cert"><option>Yes, current</option><option>Expired / renewing</option><option>No</option></select></div>
+          </div>
+          <div class="q"><label class="f" for="cbio">Short bio guests will see</label><textarea id="cbio" name="bio" rows="3" placeholder="Where your cooking comes from, in two or three sentences"></textarea></div>
+        </fieldset>
 
-        function saveEvents(events) {
-            localStorage.setItem('velvetPlateEvents', JSON.stringify(events));
-        }
+        <fieldset>
+          <legend>2. The class</legend>
+          <div><label class="f" for="ctitle">Class title</label><input id="ctitle" name="title" required placeholder="e.g. Senegalese Thieboudienne Sunday"></div>
+          <div class="row">
+            <div><label class="f" for="ccuis">Cuisine</label><select id="ccuis" name="cuisine" required></select></div>
+            <div><label class="f" for="cfmt">Format</label><select id="cfmt" name="format" required></select></div>
+            <div><label class="f" for="clvl">Skill level</label><select id="clvl" name="level"><option>All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          </div>
+          <div class="row">
+            <div><label class="f" for="cdate">Preferred date</label><input id="cdate" name="date" type="date" required></div>
+            <div><label class="f" for="cstart">Start time</label><select id="cstart" name="start"></select></div>
+            <div><label class="f" for="cdur">Length</label><select id="cdur" name="dur"><option value="90">1.5 hours</option><option value="120" selected>2 hours</option><option value="150">2.5 hours</option><option value="180">3 hours</option></select></div>
+          </div>
+          <div class="row">
+            <div><label class="f" for="calt">Backup date (optional)</label><input id="calt" name="alt" type="date"></div>
+            <div><label class="f" for="ccap">Seats: <output id="capout">16</output></label><input id="ccap" name="capacity" type="range" min="4" max="24" value="16" style="padding:0"></div>
+            <div><label class="f" for="cprice">Suggested price per seat ($)</label><input id="cprice" name="price" type="number" min="25" max="300" value="85" required></div>
+          </div>
+          <div><label class="f" for="cdesc">Class description</label><textarea id="cdesc" name="desc" rows="3" required placeholder="What guests will learn, the cultural story behind the dishes"></textarea></div>
+        </fieldset>
 
-        function formatDate(dateStr) {
-            const date = new Date(dateStr + 'T00:00:00');
-            return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        }
+        <fieldset>
+          <legend>3. Menu</legend>
+          <div class="row">
+            <div><label class="f" for="m1">Starter</label><input id="m1" name="m1"></div>
+            <div><label class="f" for="m2">Main</label><input id="m2" name="m2" required></div>
+            <div><label class="f" for="m3">Side</label><input id="m3" name="m3"></div>
+            <div><label class="f" for="m4">Sweet or drink</label><input id="m4" name="m4"></div>
+          </div>
+          <div><span class="f">Dietary options you can offer</span><div class="chips" id="cdiet"></div></div>
+          <div><span class="f">Allergens in this menu</span><div class="chips" id="calg"></div></div>
+        </fieldset>
 
-        function renderEvents() {
-            const container = document.getElementById('events-container');
-            const events = getEvents();
-            
-            if (events.length === 0) {
-                container.innerHTML = '<p class="col-span-full text-center text-stone-500">No events scheduled yet. Chefs can add events via the Chef Portal.</p>';
-                return;
-            }
+        <fieldset>
+          <legend>4. Velvet Plate kitchen questions<small>Helps our team set up before you arrive</small></legend>
+          <div class="row">
+            <div><label class="f" for="cspace">Which space?</label><select id="cspace" name="space"><option>Main Teaching Kitchen (up to 24)</option><option>Chef's Table (up to 10)</option><option>Outdoor Grill Patio (up to 16)</option><option>Off-site / private event</option></select></div>
+            <div><label class="f" for="csrc">Who sources ingredients?</label><select id="csrc" name="sourcing"><option>Velvet Plate sources everything</option><option>I bring specialty spices, Velvet Plate the rest</option><option>I source everything</option></select></div>
+          </div>
+          <div><span class="f">Equipment you'll need</span><div class="chips" id="cequip"></div></div>
+          <div class="row">
+            <div><label class="f" for="cast">Need a kitchen assistant?</label><select id="cast" name="assistant"><option>Yes, one assistant</option><option>Yes, two assistants</option><option>No, I'll bring my own</option><option>No assistant needed</option></select></div>
+            <div><label class="f" for="carrive">Prep time before class</label><select id="carrive" name="prep"><option>30 minutes</option><option>1 hour</option><option>2 hours</option><option>Day-before prep needed</option></select></div>
+            <div><label class="f" for="cdrink">Drinks pairing?</label><select id="cdrink" name="drinks"><option>No drinks</option><option>Non-alcoholic pairing</option><option>Wine / beer pairing (Velvet Plate bar)</option></select></div>
+          </div>
+          <div class="row">
+            <div><label class="f" for="cphoto">OK for us to photograph and promote the class?</label><select id="cphoto" name="photo"><option>Yes</option><option>Yes, but not my face</option><option>No</option></select></div>
+            <div><label class="f" for="crepeat">Would you run it again?</label><select id="crepeat" name="repeat"><option>One-time class</option><option>Monthly series</option><option>Open to repeating if it sells out</option></select></div>
+          </div>
+          <div><label class="f" for="cnotes">Anything else our team should know?</label><textarea id="cnotes" name="notes" rows="2"></textarea></div>
+          <label class="chip" style="border-radius:12px;width:fit-content"><input type="checkbox" name="terms" required> I agree to Velvet Plate's hosting guidelines and food safety rules</label>
+        </fieldset>
+        <div><button class="btn b-ind" type="submit"><i class="fas fa-paper-plane"></i>Send proposal for review</button></div>
+      </form>
+    </div>
+    <aside class="panel" style="background:var(--card);border:1px solid var(--line);position:sticky;top:84px">
+      <h3>Host review queue</h3>
+      <p class="small">Velvet Plate staff view. Approving a proposal publishes it to Upcoming classes.</p>
+      <ul class="req" id="reqs"></ul>
+    </aside>
+  </div>
+</section>
 
-            container.innerHTML = events.map(event => {
-                const spotsLeft = event.capacity - event.attendees.length;
-                const isSoldOut = spotsLeft <= 0;
-                const statusClass = isSoldOut ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700';
-                const statusText = isSoldOut ? 'Sold Out' : `${spotsLeft} spots left`;
+<style>
+footer{background:var(--cocoa);color:#e9d9cc;text-align:center}
+footer .logo{justify-content:center;color:#fff}
+footer a{color:#fff}
+</style>
+<div class="kente"></div>
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#home"><i class="fas fa-utensils"></i>Velvet Plate</a>
+    <p>Celebrating African heritage, diaspora flavours and the joy of cooking together.</p>
+    <p class="small" style="color:#c4ab98">&copy; 2026 Velvet Plate. All rights reserved.</p>
+  </div>
+</footer>
 
-                return `
-                    <div class="event-card bg-white rounded-xl shadow-md overflow-hidden border border-stone-200">
-                        <div class="p-6">
-                            <div class="flex justify-between items-start mb-3">
-                                <span class="text-sm font-medium text-amber-700">${formatDate(event.date)}</span>
-                                <span class="text-xs px-2 py-1 rounded-full ${statusClass}">${statusText}</span>
-                            </div>
-                            <h3 class="text-xl font-bold serif mb-2">${event.title}</h3>
-                            <p class="text-sm text-stone-600 mb-2"><i class="fas fa-user-chef mr-1"></i> ${event.chef}</p>
-                            <p class="text-sm text-stone-500 mb-3"><i class="far fa-clock mr-1"></i> ${event.time}</p>
-                            <p class="text-stone-600 text-sm mb-4 line-clamp-3">${event.description}</p>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-stone-500">${event.attendees.length} registered</span>
-                                <button onclick="openRegisterModal('${event.id}')" 
-                                    class="px-4 py-2 rounded-lg text-sm font-medium ${isSoldOut ? 'bg-stone-300 text-stone-500 cursor-not-allowed' : 'bg-amber-700 hover:bg-amber-800 text-white'}"
-                                    ${isSoldOut ? 'disabled' : ''}>
-                                    ${isSoldOut ? 'Sold Out' : 'Join Class'}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
+<style>
+#modal{position:fixed;inset:0;z-index:60;background:rgba(30,10,36,.65);display:none;align-items:center;justify-content:center;padding:16px}
+#modal.open{display:flex}
+.mbox{background:var(--bg);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:26px;position:relative}
+.mx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:var(--soft);border-radius:50%;cursor:pointer;color:var(--ink);font-size:18px}
+.mbox ol{padding-left:20px;margin:6px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--plum);color:#fff;padding:14px 20px;border-radius:12px;z-index:70;transition:transform .3s;max-width:calc(100% - 32px);border-left:5px solid var(--sun)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+<div id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="mx" aria-label="Close" data-act="close"><i class="fas fa-xmark"></i></button><div id="mbox"></div></div></div>
+<div id="toast" role="status"></div>
 
-        function openRegisterModal(eventId) {
-            const events = getEvents();
-            const event = events.find(e => e.id === eventId);
-            if (!event || event.attendees.length >= event.capacity) return;
+<script>
+{
+const CUIS=['West African','Caribbean','Ethiopian & East African','Southern Soul','North African','Afro-Latin','Plant-Based Diaspora'];
+const FMTS=['Hands-on class','Chef demo & tasting','Couples night','Family & kids','Private / corporate','Supper club'];
+const DIETS=['Vegetarian','Vegan','Gluten-free','Dairy-free','Halal','Nut-free'];
+const ALG=['Peanuts','Tree nuts','Shellfish','Fish','Dairy','Eggs','Wheat','Soy','Sesame'];
+const EQUIP=['Charcoal grill','Deep fryer','Mortar & pestle','Dutch ovens','Injera mitad','Stand mixer','Coffee jebena set','Projector / screen'];
+const HUES={'West African':'#6d2f8a','Caribbean':'#7a4a2a','Ethiopian & East African':'#4a1f5c','Southern Soul':'#5a3420','North African':'#8a3f6e','Afro-Latin':'#3b2417','Plant-Based Diaspora':'#5b2a86'};
+/* CC0 photos from the WordPress Photo Directory (pd.w.org) */
+const IMG={platter:'2026/06/5506a3049c8c21570.34373451.jpg',grill:'2025/07/85268892458144ee8.41252455.jpg',injera:'2026/04/74669de6421506d12.61120238.jpg',fish:'2026/02/559699ec21e349e81.43793622.jpeg',plantain:'2025/08/33268ae7b9104fe18.16721048-rotated.jpg',bowls:'2025/09/65168ca7ef19863b2.58496132.jpg',tibsi:'2026/03/83469cc2f49602af5.58740492.jpg',chicken:'2026/04/78669d4b81a7ae691.04017286.jpg',greens:'2026/03/24269c8e2694a8a00.44248658.jpg',plates:'2026/03/73869b425dd7717c7.16755803.jpg',kitchen:'2025/02/42267aba73adbef75.06402815-scaled.jpeg',spices:'2025/01/77678c2215e8e7d2.10688355-scaled.jpg'};
+const CUISIMG={'West African':'platter','Caribbean':'grill','Ethiopian & East African':'tibsi','Southern Soul':'chicken','North African':'spices','Afro-Latin':'bowls','Plant-Based Diaspora':'greens'};
+const src=k=>IMG[k]?`https://i0.wp.com/pd.w.org/${IMG[k]}?w=900&ssl=1`:'';
+window.imgFail=el=>{const k=el.dataset.k;if(k&&!el.dataset.tried){el.dataset.tried=1;el.src='https://pd.w.org/'+IMG[k]}else el.remove()};
+const pic=(k,alt='')=>IMG[k]?`<img src="${src(k)}" data-k="${k}" onerror="imgFail(this)" loading="lazy" alt="${esc(alt)}">`:'';
 
-            document.getElementById('register-event-id').value = eventId;
-            document.getElementById('modal-event-title').textContent = event.title;
-            document.getElementById('register-name').value = '';
-            document.getElementById('register-email').value = '';
-            document.getElementById('register-message').classList.add('hidden');
-            document.getElementById('register-modal').classList.remove('hidden');
-            document.getElementById('register-modal').classList.add('flex');
-        }
+const SEED={
+ events:[
+  {id:'e1',img:'platter',title:'West African Jollof & Suya Night',chef:'Chef Amina Okonkwo',cuisine:'West African',format:'Hands-on class',level:'All levels',date:'2026-12-12',time:'6:30 PM – 8:30 PM',price:85,capacity:16,taken:9,desc:'Master Nigerian-style party jollof and spicy suya skewers: the tomato-pepper base, the spice blend and the smoky bottom of the pot.',menu:['Pepper soup shots','Party jollof rice','Suya skewers & fried plantain','Zobo hibiscus punch'],diet:['Gluten-free','Dairy-free'],space:'Main Teaching Kitchen'},
+  {id:'e2',img:'grill',title:'Caribbean Soul Food Feast',chef:'Chef Keisha Baptiste',cuisine:'Caribbean',format:'Couples night',level:'Beginner',date:'2026-12-15',time:'6:30 PM – 8:30 PM',price:95,capacity:14,taken:14,desc:'Jerk chicken, coconut rice and peas, and callaloo. Explore the African roots of island cooking with bold scotch bonnet heat.',menu:['Saltfish fritters','Jerk chicken','Rice & peas, callaloo','Sorrel & rum cake'],diet:['Dairy-free','Halal'],space:'Outdoor Grill Patio'},
+  {id:'e3',img:'injera',title:'Ethiopian Coffee Ceremony & Cooking',chef:'Chef Solomon Desta',cuisine:'Ethiopian & East African',format:'Hands-on class',level:'Intermediate',date:'2026-12-18',time:'5:30 PM – 8:00 PM',price:90,capacity:12,taken:4,desc:'Prepare doro wat, misir wot and injera, blend your own berbere, then close with a traditional coffee ceremony.',menu:['Timatim salad','Doro wat','Misir wot & injera','Buna coffee ceremony'],diet:['Vegetarian','Dairy-free'],space:"Chef's Table"},
+  {id:'e4',img:'fish',title:'Southern Soul Food Classics',chef:'Chef Marcus Greene',cuisine:'Southern Soul',format:'Hands-on class',level:'Beginner',date:'2026-12-20',time:'6:30 PM – 8:30 PM',price:80,capacity:16,taken:11,desc:'Collards, black-eyed peas, fried catfish, cornbread and peach cobbler, honouring the tradition that shaped American comfort food.',menu:['Black-eyed pea fritters','Cornmeal fried catfish','Collard greens & skillet cornbread','Peach cobbler'],diet:['Nut-free'],space:'Main Teaching Kitchen'},
+  {id:'e5',img:'plantain',title:'Plantains & Pepper Soup',chef:'Chef Fatou Diallo',cuisine:'West African',format:'Family & kids',level:'All levels',date:'2027-01-10',time:'2:00 PM – 4:00 PM',price:55,capacity:12,taken:2,desc:'Kelewele, dodo and a warming one-pot pepper soup. Kid-friendly knife skills and spice tasting for the whole family.',menu:['Kelewele','Goat or mushroom pepper soup','Dodo & boiled yam','Ginger-pineapple juice'],diet:['Vegan','Gluten-free'],space:'Main Teaching Kitchen'},
+  {id:'e6',img:'bowls',title:'Afro-Brazilian Moqueca Supper Club',chef:'Chef Renata Souza',cuisine:'Afro-Latin',format:'Supper club',level:'All levels',date:'2027-01-16',time:'7:00 PM – 9:30 PM',price:110,capacity:20,taken:6,desc:'A Bahian supper club: moqueca simmered in dendê oil and coconut, acarajé fritters and stories of Salvador.',menu:['Acarajé with vatapá','Fish or palm-heart moqueca','Farofa & white rice','Cocada & caipirinha'],diet:['Gluten-free','Vegan'],space:"Chef's Table"}
+ ],
+ groups:[
+  {id:'g1',img:'platter',name:'Jollof Lovers Club',icon:'fa-bowl-rice',cuisine:'West African',desc:'Rice debates welcome. First dibs on every West African date.',base:48},
+  {id:'g2',img:'grill',name:'Island Kitchen Crew',icon:'fa-fire-burner',cuisine:'Caribbean',desc:'Jerk, curry and roti nights from across the Caribbean.',base:36},
+  {id:'g3',img:'injera',name:'Injera & Coffee Circle',icon:'fa-mug-hot',cuisine:'Ethiopian & East African',desc:'Monthly ceremonies, berbere blending and East African classes.',base:21},
+  {id:'g4',img:'chicken',name:'Sunday Soul Supper',icon:'fa-drumstick-bite',cuisine:'Southern Soul',desc:'Soul food classics and holiday cook-alongs.',base:40},
+  {id:'g5',img:'greens',name:'Plant-Based Diaspora',icon:'fa-seedling',cuisine:'Plant-Based Diaspora',desc:'Vegan and vegetarian takes on diaspora classics.',base:27},
+  {id:'g6',img:'plates',name:'Couples & Date Nights',icon:'fa-heart',cuisine:'',desc:'Alerts for couples nights and two-seat specials.',base:33},
+  {id:'g7',img:'kitchen',name:'Beginners Circle',icon:'fa-graduation-cap',cuisine:'',desc:'Gentle intro classes and knife-skills basics.',base:52}
+ ],
+ interests:[
+  {cuisines:['West African','Caribbean'],dish:'Egusi soup'},{cuisines:['Ethiopian & East African'],dish:'Injera from scratch'},
+  {cuisines:['Afro-Latin','Caribbean'],dish:'Doubles'},{cuisines:['West African'],dish:'Egusi soup'},{cuisines:['Southern Soul','Plant-Based Diaspora'],dish:'Vegan mac & cheese'},{cuisines:['North African'],dish:'Lamb tagine'}
+ ],
+ requests:[
+  {id:'r1',status:'pending',chef:'Chef Youssef Amrani',cuisine:'North African',format:'Hands-on class',level:'Intermediate',title:'Moroccan Tagine & Msemen',date:'2027-01-23',time:'6:00 PM – 8:30 PM',price:90,capacity:14,desc:'Slow-cooked lamb tagine with preserved lemon, hand-folded msemen flatbread and mint tea.',menu:['Zaalouk','Lamb or chickpea tagine','Msemen','Mint tea & chebakia'],diet:['Halal','Vegetarian'],space:'Main Teaching Kitchen',sourcing:'I bring specialty spices, Velvet Plate the rest',equip:['Dutch ovens'],assistant:'Yes, one assistant'}
+ ],
+ myGroups:[]
+};
 
-        function closeModal() {
-            document.getElementById('register-modal').classList.add('hidden');
-            document.getElementById('register-modal').classList.remove('flex');
-        }
+let mem=null;
+const load=()=>{try{const s=localStorage.getItem('velvetPlate_v3');if(s)return JSON.parse(s)}catch(e){}return JSON.parse(JSON.stringify(SEED))};
+const D=load();
+const save=()=>{try{localStorage.setItem('velvetPlate_v3',JSON.stringify(D))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const fmtD=d=>new Date(d+'T00:00:00');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200)};
+const chips=(el,arr,name)=>{$(el).innerHTML=arr.map(v=>`<label class="chip"><input type="checkbox" name="${name}" value="${esc(v)}">${esc(v)}</label>`).join('')};
+const opts=(el,arr)=>{$(el).insertAdjacentHTML('beforeend',arr.map(v=>`<option>${esc(v)}</option>`).join(''))};
+const spots=e=>e.capacity-e.taken-(e.attendees||[]).reduce((a,b)=>a+b.party,0);
+const upcoming=()=>D.events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
 
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
+/* setup inputs */
+opts('#fc',CUIS);opts('#ccuis',CUIS);opts('#cfmt',FMTS);
+chips('#icuis',CUIS,'cuisines');chips('#ifmt',FMTS,'formats');chips('#idiet',DIETS,'diet');
+chips('#cdiet',DIETS,'diet');chips('#calg',ALG,'allergens');chips('#cequip',EQUIP,'equip');
+const st=$('#cstart');for(let m=10*60;m<=19*60;m+=30){const h=Math.floor(m/60),mm=m%60;st.insertAdjacentHTML('beforeend',`<option value="${m}" ${m===18*60+30?'selected':''}>${clock(m)}</option>`)}
+function clock(m){const h=Math.floor(m/60)%24,mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+$('#cdate').min=today;$('#calt').min=today;
+$('#ccap').addEventListener('input',e=>$('#capout').textContent=e.target.value);
 
-        document.getElementById('close-modal').addEventListener('click', closeModal);
+/* render */
+function renderStats(){
+  const ev=upcoming();const open=ev.reduce((a,e)=>a+Math.max(0,spots(e)),0);
+  $('#stats').innerHTML=`<div><b>${ev.length}</b><span>upcoming classes</span></div><div><b>${open}</b><span>seats open</span></div><div><b>${D.groups.length}</b><span>class groups</span></div>`;
+}
+function renderClasses(){
+  const q=$('#q').value.trim().toLowerCase(),c=$('#fc').value,l=$('#fl').value;
+  const ev=upcoming().filter(e=>(!c||e.cuisine===c)&&(!l||e.level===l)&&(!q||[e.title,e.chef,e.desc,...e.menu].join(' ').toLowerCase().includes(q)));
+  $('#list').innerHTML=ev.length?ev.map(e=>{
+    const left=spots(e),sold=left<=0,d=fmtD(e.date),pct=Math.min(100,Math.round((e.capacity-Math.max(0,left))/e.capacity*100));
+    return `<article class="card">
+      <div class="hd" style="background:${HUES[e.cuisine]||'#4a1f5c'}">${pic(e.img||CUISIMG[e.cuisine],e.title)}<div class="d">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}<small>${d.toLocaleDateString('en-US',{weekday:'long'})} · ${esc(e.time)}</small></div><span class="tag" style="background:#fff;color:#22142a">${sold?'Sold out':left+' seats left'}</span></div>
+      <div class="bd">
+        <h3>${esc(e.title)}</h3>
+        <div class="meta"><span><i class="fas fa-user"></i>${esc(e.chef)}</span><span><i class="fas fa-signal"></i>${esc(e.level)}</span><span><i class="fas fa-people-group"></i>${esc(e.format)}</span></div>
+        <div class="dish"><b>On the menu:</b> ${e.menu.filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="chips">${e.diet.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+        <div class="bar" aria-label="${pct}% booked"><i style="width:${pct}%"></i></div>
+        <div class="ft"><div class="price">$${esc(e.price)}<small> / seat</small></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-ghost" data-act="details" data-id="${esc(e.id)}">Details</button>
+          <button class="btn ${sold?'b-sun':'b-ind'}" data-act="book" data-id="${esc(e.id)}">${sold?'Join waitlist':'Join class'}</button></div></div>
+      </div></article>`}).join(''):`<div class="empty">No classes match those filters. <a href="#interest">Request one</a> and we'll find a chef.</div>`;
+}
+function renderMenus(){
+  $('#mbody').innerHTML=upcoming().map(e=>`<tr><td><b>${esc(e.title)}</b><div class="small">${fmtD(e.date).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(e.chef)}</div></td>${[0,1,2,3].map(i=>`<td>${esc(e.menu[i]||'')}</td>`).join('')}<td>${esc(e.diet.join(', '))}</td></tr>`).join('');
+}
+function renderTally(){
+  const n={};CUIS.forEach(c=>n[c]=0);const dishes={};
+  D.interests.forEach(i=>{i.cuisines.forEach(c=>n[c]=(n[c]||0)+1);if(i.dish){const k=i.dish.trim();dishes[k]=(dishes[k]||0)+1}});
+  const max=Math.max(1,...Object.values(n));
+  $('#tally').innerHTML=Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="hrow"><span>${esc(c)}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><b style="text-align:right">${v}</b></div>`).join('');
+  $('#dishes').innerHTML=Object.entries(dishes).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([d,v])=>`<span class="tag">${esc(d)}${v>1?' ×'+v:''}</span>`).join('')||'<span class="small">No dish requests yet.</span>';
+}
+function renderGroups(){
+  $('#glist').innerHTML=D.groups.map(g=>{const j=D.myGroups.includes(g.id);
+    return `<div class="gcard"><div class="gp">${pic(g.img,g.name)}</div><div class="gb"><div class="ic"><i class="fas ${esc(g.icon)}"></i></div><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p>
+    <div class="ft"><span class="small" style="color:#e9d9cc">${g.base+(j?1:0)} members</span>
+    ${j?`<button class="btn joined" data-act="leave" data-id="${g.id}"><i class="fas fa-check"></i>Joined · Leave</button>`:`<button class="btn b-sun" data-act="group" data-id="${g.id}">Join group</button>`}</div></div></div>`}).join('');
+}
+function renderReqs(){
+  $('#reqs').innerHTML=D.requests.slice().reverse().map(r=>`<li><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><b>${esc(r.title)}</b><span class="st ${r.status}">${r.status[0].toUpperCase()+r.status.slice(1)}</span></div>
+  <div class="small">${esc(r.chef)} · ${esc(r.cuisine)} · ${fmtD(r.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · ${esc(r.time)}</div>
+  <div class="small">${esc(r.space)} · ${esc(r.capacity)} seats · $${esc(r.price)} · ${esc(r.sourcing||'')}</div>
+  ${r.status==='pending'?`<div class="acts"><button class="btn b-ind" data-act="approve" data-id="${r.id}">Approve & publish</button><button class="btn b-ghost" data-act="decline" data-id="${r.id}">Decline</button></div>`:''}</li>`).join('')||'<li class="small">No proposals yet.</li>';
+}
+document.getElementById('heropics').innerHTML=[['plates','Two plates with rice, plantains, beans and stew'],['injera','Injera with a red sauce and berbere'],['grill','Chicken cooking over an open flame']].map(([k,a])=>`<figure>${pic(k,a)}</figure>`).join('');
+document.querySelectorAll('img[data-pic]').forEach(i=>{const k=i.dataset.pic;i.dataset.k=k;i.loading='lazy';i.onerror=()=>imgFail(i);i.src=src(k)});
+const all=()=>{renderStats();renderClasses();renderMenus();renderTally();renderGroups();renderReqs()};
 
-        document.getElementById('register-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'register-modal') closeModal();
-        });
+/* modal */
+const modal=$('#modal');
+const open=h=>{$('#mbox').innerHTML=h;modal.classList.add('open');setTimeout(()=>modal.querySelector('input,button.btn')?.focus(),50)};
+const close=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
-        document.getElementById('register-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const eventId = document.getElementById('register-event-id').value;
-            const name = document.getElementById('register-name').value.trim();
-            const email = document.getElementById('register-email').value.trim();
+function details(e){
+  open(`<h3 style="font-size:28px;padding-right:40px">${esc(e.title)}</h3>
+  <p class="small">${fmtD(e.date).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})} · ${esc(e.time)} · ${esc(e.space||'Velvet Plate')}</p>
+  <p>${esc(e.desc)}</p><p><b>Chef:</b> ${esc(e.chef)}<br><b>Level:</b> ${esc(e.level)} · <b>Format:</b> ${esc(e.format)}</p>
+  <b>Menu</b><ol>${e.menu.filter(Boolean).map(m=>`<li>${esc(m)}</li>`).join('')}</ol>
+  <p><b>Dietary options:</b> ${esc(e.diet.join(', ')||'Ask us')}</p>
+  <button class="btn b-ind" data-act="book" data-id="${esc(e.id)}">${spots(e)>0?'Join this class · $'+esc(e.price):'Join waitlist'}</button>`);
+}
+function book(e){
+  const left=spots(e),wait=left<=0,grp=D.groups.find(g=>g.cuisine===e.cuisine);
+  open(`<h3 style="font-size:26px;padding-right:40px">${wait?'Join the waitlist':'Join class'}</h3><p class="small">${esc(e.title)} · ${fmtD(e.date).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</p>
+  <form class="form" id="bform" data-id="${esc(e.id)}" data-wait="${wait}">
+   <div><label class="f" for="bn">Your name</label><input id="bn" name="name" required autocomplete="name"></div>
+   <div class="row"><div><label class="f" for="be">Email</label><input id="be" name="email" type="email" required autocomplete="email"></div><div><label class="f" for="bp">Phone (optional)</label><input id="bp" name="phone" type="tel"></div></div>
+   <div class="row"><div><label class="f" for="bs">Seats</label><select id="bs" name="party">${[1,2,3,4].filter(n=>wait||n<=left).map(n=>`<option>${n}</option>`).join('')}</select></div>
+   <div><label class="f" for="bx">Experience</label><select id="bx" name="exp"><option>First time cooking this</option><option>Cooked it a few times</option><option>Confident home cook</option></select></div></div>
+   <div><span class="f">Dietary needs</span><div class="chips">${DIETS.map(v=>`<label class="chip"><input type="checkbox" name="diet" value="${v}">${v}</label>`).join('')}</div></div>
+   <div><label class="f" for="ba">Allergies or notes for the chef</label><input id="ba" name="notes"></div>
+   ${grp?`<label class="chip" style="border-radius:12px"><input type="checkbox" name="grp" value="${grp.id}" checked>Also join ${esc(grp.name)}</label>`:''}
+   <button class="btn ${wait?'b-sun':'b-ind'}" type="submit">${wait?'Add me to the waitlist':'Confirm · $'+esc(e.price)+' per seat'}</button>
+   <p class="small">Payment is collected at check-in for this demo.</p>
+  </form>`);
+}
+function joinGroup(g){
+  open(`<h3 style="font-size:26px;padding-right:40px">Join ${esc(g.name)}</h3><p>${esc(g.desc)}</p>
+  <form class="form" id="gform" data-id="${g.id}">
+   <div class="row"><div><label class="f" for="gn">Name</label><input id="gn" name="name" required></div><div><label class="f" for="ge">Email</label><input id="ge" name="email" type="email" required></div></div>
+   <div><label class="f" for="gh">How should we reach you?</label><select id="gh" name="how"><option>Email only</option><option>Email + text alerts</option><option>Group chat invite</option></select></div>
+   <div><label class="f" for="gf">How often?</label><select id="gf" name="freq"><option>Every new class</option><option>Weekly digest</option><option>Monthly roundup</option></select></div>
+   <button class="btn b-ind" type="submit">Join group</button></form>`);
+}
 
-            if (!name || !email) return;
+/* events */
+$('#mbtn').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',n.classList.contains('open'))});
+$('#nav').addEventListener('click',e=>{if(e.target.tagName==='A')$('#nav').classList.remove('open')});
+['#q','#fc','#fl'].forEach(s=>$(s).addEventListener('input',renderClasses));
 
-            const events = getEvents();
-            const eventIndex = events.findIndex(e => e.id === eventId);
-            
-            if (eventIndex === -1) return;
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const id=b.dataset.id,act=b.dataset.act,e=D.events.find(x=>x.id===id),g=D.groups.find(x=>x.id===id),r=D.requests.find(x=>x.id===id);
+  if(act==='close')close();
+  if(act==='details'&&e)details(e);
+  if(act==='book'&&e)book(e);
+  if(act==='group'&&g)joinGroup(g);
+  if(act==='leave'&&g){D.myGroups=D.myGroups.filter(x=>x!==id);save();renderGroups();toast(`You left ${g.name}.`)}
+  if(act==='approve'&&r){r.status='approved';D.events.push({id:'e'+Date.now(),img:CUISIMG[r.cuisine],title:r.title,chef:r.chef,cuisine:r.cuisine,format:r.format,level:r.level,date:r.date,time:r.time,price:+r.price,capacity:+r.capacity,taken:0,desc:r.desc,menu:r.menu,diet:r.diet,space:r.space});save();all();toast(`"${r.title}" is now live in Upcoming classes.`)}
+  if(act==='decline'&&r){r.status='declined';save();renderReqs();toast('Proposal declined. The chef would be notified by email.')}
+});
 
-            const event = events[eventIndex];
-            if (event.attendees.length >= event.capacity) {
-                document.getElementById('register-message').textContent = 'Sorry, this event is now sold out.';
-                document.getElementById('register-message').className = 'mt-4 text-center text-red-600';
-                document.getElementById('register-message').classList.remove('hidden');
-                return;
-            }
+document.addEventListener('submit',ev=>{
+  const f=ev.target;ev.preventDefault();const fd=new FormData(f);
+  if(f.id==='bform'){
+    const e=D.events.find(x=>x.id===f.dataset.id);if(!e)return;
+    const email=fd.get('email').trim().toLowerCase();
+    if([...(e.attendees||[]),...(e.waitlist||[])].some(a=>a.email===email)){toast("You're already signed up for this class.");return}
+    const rec={name:fd.get('name').trim(),email,party:+fd.get('party'),diet:fd.getAll('diet'),notes:fd.get('notes')};
+    const wait=spots(e)<rec.party;
+    if(wait){(e.waitlist=e.waitlist||[]).push(rec)}else{(e.attendees=e.attendees||[]).push(rec)}
+    const gid=fd.get('grp');if(gid&&!D.myGroups.includes(gid))D.myGroups.push(gid);
+    save();close();all();
+    toast(wait?`You're on the waitlist for ${e.title}. We'll email ${email} if a seat opens.`:`You're in! ${rec.party} seat${rec.party>1?'s':''} booked for ${e.title}.`);
+  }
+  if(f.id==='gform'){const g=D.groups.find(x=>x.id===f.dataset.id);if(g&&!D.myGroups.includes(g.id))D.myGroups.push(g.id);save();close();renderGroups();toast(`Welcome to ${g.name}!`)}
+  if(f.id==='iform'){
+    const cu=fd.getAll('cuisines');if(!cu.length){toast('Pick at least one cuisine you are interested in.');return}
+    D.interests.push({name:fd.get('name'),email:fd.get('email'),cuisines:cu,formats:fd.getAll('formats'),level:fd.get('level'),time:fd.get('time'),party:fd.get('party'),diet:fd.getAll('diet'),dish:fd.get('dish').trim()});
+    let added=0;if(fd.get('joingroups'))D.groups.forEach(g=>{if(g.cuisine&&cu.includes(g.cuisine)&&!D.myGroups.includes(g.id)){D.myGroups.push(g.id);added++}});
+    save();f.reset();renderTally();renderGroups();toast(`Thanks! Your request is in${added?` and you joined ${added} group${added>1?'s':''}`:''}.`);
+  }
+  if(f.id==='cform'){
+    if(fd.get('date')<today){toast('Please pick a date from today onward.');return}
+    const s=+fd.get('start'),d=+fd.get('dur');
+    D.requests.push({id:'r'+Date.now(),status:'pending',chef:fd.get('chef').trim(),email:fd.get('email'),phone:fd.get('phone'),exp:fd.get('exp'),taught:fd.get('taught'),cert:fd.get('cert'),bio:fd.get('bio'),
+      title:fd.get('title').trim(),cuisine:fd.get('cuisine'),format:fd.get('format'),level:fd.get('level'),date:fd.get('date'),alt:fd.get('alt'),time:`${clock(s)} – ${clock(s+d)}`,
+      capacity:+fd.get('capacity'),price:+fd.get('price'),desc:fd.get('desc').trim(),menu:[fd.get('m1'),fd.get('m2'),fd.get('m3'),fd.get('m4')].map(x=>x.trim()),
+      diet:fd.getAll('diet'),allergens:fd.getAll('allergens'),space:fd.get('space').replace(/ \(.*\)/,''),sourcing:fd.get('sourcing'),equip:fd.getAll('equip'),
+      assistant:fd.get('assistant'),prep:fd.get('prep'),drinks:fd.get('drinks'),photo:fd.get('photo'),repeat:fd.get('repeat'),notes:fd.get('notes')});
+    save();f.reset();$('#capout').textContent='16';renderReqs();toast('Proposal sent! Velvet Plate will review it within three business days.');
+    $('#reqs').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+});
 
-            if (event.attendees.some(a => a.email.toLowerCase() === email.toLowerCase())) {
-                document.getElementById('register-message').textContent = 'You are already registered for this event.';
-                document.getElementById('register-message').className = 'mt-4 text-center text-amber-600';
-                document.getElementById('register-message').classList.remove('hidden');
-                return;
-            }
-
-            event.attendees.push({ name, email });
-            events[eventIndex] = event;
-            saveEvents(events);
-
-            document.getElementById('register-message').textContent = 'Successfully registered! See you there.';
-            document.getElementById('register-message').className = 'mt-4 text-center text-green-600';
-            document.getElementById('register-message').classList.remove('hidden');
-
-            setTimeout(() => {
-                closeModal();
-                renderEvents();
-            }, 1500);
-        });
-
-        document.getElementById('event-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const title = document.getElementById('event-title').value.trim();
-            const chef = document.getElementById('event-chef').value.trim();
-            const date = document.getElementById('event-date').value;
-            const time = document.getElementById('event-time').value.trim();
-            const capacity = parseInt(document.getElementById('event-capacity').value);
-            const description = document.getElementById('event-description').value.trim();
-
-            if (!title || !chef || !date || !time || !description) return;
-
-            const events = getEvents();
-            const newEvent = {
-                id: 'evt-' + Date.now(),
-                title,
-                chef,
-                date,
-                time,
-                description,
-                capacity,
-                attendees: []
-            };
-
-            events.push(newEvent);
-            saveEvents(events);
-
-            document.getElementById('event-form').reset();
-            document.getElementById('event-capacity').value = 16;
-
-            const msg = document.getElementById('chef-message');
-            msg.textContent = 'Event registered successfully!';
-            msg.className = 'mt-4 text-center text-green-600';
-            msg.classList.remove('hidden');
-
-            setTimeout(() => {
-                msg.classList.add('hidden');
-            }, 3000);
-
-            renderEvents();
-            document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
-        });
-
-        initStorage();
-        renderEvents();
-
-        document.getElementById('event-date').min = new Date().toISOString().split('T')[0];
-    </script>
+all();
+}
+</script>
 </body>
 </html>
